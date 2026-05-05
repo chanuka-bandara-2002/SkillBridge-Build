@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gig Details – SkillBridge</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<!-- NAV -->
+<header class="sticky top-0 z-50 glass border-b border-emerald-100/80 shadow-sm">
+  <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-4">
+    <a href="index.html" class="flex items-center gap-2 mr-4">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg">
+        <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+      </div>
+      <span class="font-extrabold text-xl tracking-tight text-slate-900">Skill<span class="text-emerald-600">Bridge</span></span>
+    </a>
+    <div class="flex-1 hidden md:flex">
+      <div class="flex w-full max-w-lg rounded-xl border border-emerald-200 overflow-hidden shadow-sm">
+        <input type="text" placeholder="Search services…" class="flex-1 px-4 py-2 text-sm outline-none bg-white placeholder:text-slate-400">
+        <button class="px-4 py-2 bg-emerald-600 text-white hover:bg-emerald-700 transition-colors"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0118 0z"/></svg></button>
+      </div>
+    </div>
+    <div class="ml-auto flex items-center gap-2">
+      <a href="dashboard.html" class="hidden sm:flex px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50">Dashboard</a>
+      <a href="create-gig.html" class="hidden sm:flex px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm">+ Sell</a>
+      <button id="mobile-menu-btn" class="lg:hidden w-9 h-9 rounded-lg flex items-center justify-center hover:bg-emerald-50"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </nav>
+  <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-emerald-100 px-4 py-3 space-y-1">
+    <a href="gigs.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-emerald-50">Browse Gigs</a>
+    <a href="dashboard.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-emerald-50">Dashboard</a>
+    <a href="create-gig.html" class="block px-3 py-2 rounded-lg text-sm font-medium bg-emerald-50 text-emerald-700">+ Sell</a>
+  </div>
+</header>
+
+<main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+  <!-- Breadcrumb -->
+  <nav class="flex items-center gap-1.5 text-xs text-slate-500 mb-6">
+    <a href="index.html" class="hover:text-emerald-600">Home</a>
+    <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    <a href="gigs.html" class="hover:text-emerald-600">Gigs</a>
+    <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    <span id="bc-cat" class="hover:text-emerald-600 cursor-pointer">Design</span>
+    <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    <span id="bc-title" class="text-slate-700 font-medium truncate max-w-xs">Gig Title</span>
+  </nav>
+
+  <div class="flex flex-col lg:flex-row gap-8">
+
+    <!-- LEFT COLUMN -->
+    <div class="flex-1 min-w-0 space-y-6">
+
+      <!-- Title + meta -->
+      <div>
+        <h1 id="gig-title" class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-tight mb-3"></h1>
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-2">
+            <div id="seller-avatar" class="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-bold text-sm flex items-center justify-center shadow-md"></div>
+            <div>
+              <p id="seller-name" class="font-semibold text-sm text-slate-900"></p>
+              <p id="seller-level-badge" class="text-xs text-slate-500"></p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1">
+            <span id="gig-stars" class="stars text-sm"></span>
+            <span id="gig-rating" class="text-sm font-bold text-amber-600"></span>
+            <span id="gig-reviews" class="text-xs text-slate-500"></span>
+          </div>
+          <span class="flex items-center gap-1 text-xs text-slate-600 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="delivery-text"></span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Gallery -->
+      <div class="soft-card overflow-hidden p-0">
+        <div class="relative bg-emerald-900/10">
+          <img id="main-img" src="" alt="Gig image" class="w-full h-72 md:h-96 object-cover"
+               onerror="this.style.background='linear-gradient(135deg,#d1fae5,#a7f3d0)';this.removeAttribute('src')">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>
+        </div>
+        <div id="thumb-row" class="flex gap-3 p-4 overflow-x-auto bg-white"></div>
+      </div>
+
+      <!-- About this gig -->
+      <div class="soft-card p-6">
+        <h2 class="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-1 h-5 bg-emerald-500 rounded-full"></span>
+          About This Gig
+        </h2>
+        <p id="gig-description" class="text-sm text-slate-600 leading-relaxed"></p>
+        <div id="gig-tags" class="flex flex-wrap gap-2 mt-4"></div>
+      </div>
+
+      <!-- What's included -->
+      <div class="soft-card p-6">
+        <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <span class="w-1 h-5 bg-teal-500 rounded-full"></span>
+          What's Included
+        </h2>
+        <div id="includes-grid" class="grid sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Seller profile -->
+      <div class="soft-card p-6">
+        <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <span class="w-1 h-5 bg-green-500 rounded-full"></span>
+          About the Seller
+        </h2>
+        <div class="flex items-start gap-4">
+          <div id="seller-big-avatar" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-extrabold text-xl flex items-center justify-center flex-shrink-0 shadow-lg glow-green-sm"></div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <p id="seller-name2" class="font-bold text-slate-900 text-lg"></p>
+              <span id="seller-level2" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700"></span>
+            </div>
+            <p class="text-sm text-slate-500 mt-1">Professional freelancer delivering quality work</p>
+            <div class="grid grid-cols-3 gap-3 mt-4 text-sm">
+              <div class="bg-emerald-50 rounded-xl p-3 text-center">
+                <p class="font-bold text-emerald-700">248</p>
+                <p class="text-xs text-slate-500 mt-0.5">Orders Done</p>
+              </div>
+              <div class="bg-amber-50 rounded-xl p-3 text-center">
+                <p class="font-bold text-amber-600 stars" id="seller-rating">★ 4.9</p>
+                <p class="text-xs text-slate-500 mt-0.5">Avg. Rating</p>
+              </div>
+              <div class="bg-teal-50 rounded-xl p-3 text-center">
+                <p class="font-bold text-teal-700">1 hr</p>
+                <p class="text-xs text-slate-500 mt-0.5">Response</p>
+              </div>
+            </div>
+            <div class="mt-4 flex gap-3">
+              <button onclick="showToast('Message sent to seller!','success')" class="px-4 py-2 border border-emerald-300 text-emerald-700 text-sm font-semibold rounded-xl hover:bg-emerald-50 transition-colors">Message Seller</button>
+              <button onclick="showToast('Viewed seller profile','info')" class="px-4 py-2 bg-slate-100 text-slate-700 text-sm font-semibold rounded-xl hover:bg-slate-200 transition-colors">View Profile</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews -->
+      <div class="soft-card p-6">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-1 h-5 bg-amber-400 rounded-full"></span>
+            Customer Reviews
+          </h2>
+          <div class="flex items-center gap-2">
+            <span id="review-avg" class="text-3xl font-extrabold text-slate-900"></span>
+            <div>
+              <div id="review-stars-big" class="stars text-lg"></div>
+              <p id="review-count-text" class="text-xs text-slate-500"></p>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-2 mb-6" id="rating-bars"></div>
+        <div id="reviews-list" class="space-y-5 divide-y divide-slate-100"></div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="soft-card p-6">
+        <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <span class="w-1 h-5 bg-emerald-400 rounded-full"></span>
+          Frequently Asked Questions
+        </h2>
+        <div class="space-y-2" id="faq-list"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN (sticky order card) -->
+    <div class="lg:w-80 xl:w-96 flex-shrink-0">
+      <div class="soft-card sticky-order overflow-hidden shadow-depth">
+
+        <!-- Package tabs -->
+        <div class="flex border-b border-emerald-100">
+          <button class="pkg-tab active" data-pkg="basic"    onclick="selectPkg('basic')">Basic</button>
+          <button class="pkg-tab"        data-pkg="standard" onclick="selectPkg('standard')">Standard</button>
+          <button class="pkg-tab"        data-pkg="premium"  onclick="selectPkg('premium')">Premium</button>
+        </div>
+
+        <div class="p-5">
+          <div class="flex items-baseline justify-between mb-1">
+            <p id="pkg-name" class="font-bold text-slate-900 text-base"></p>
+            <p id="pkg-price" class="text-2xl font-extrabold text-emerald-700"></p>
+          </div>
+          <p id="pkg-desc" class="text-sm text-slate-500 mb-4 leading-relaxed"></p>
+          <div class="flex items-center gap-4 mb-4 text-sm text-slate-600">
+            <span class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span id="pkg-delivery"></span>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span id="pkg-revisions"></span>
+            </span>
+          </div>
+          <ul id="pkg-features" class="space-y-2 mb-5"></ul>
+          <button onclick="openModal('payment-modal')" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold rounded-2xl transition-all text-sm shadow-lg shadow-emerald-200 btn-3d">
+            Order Now — <span id="order-price-btn"></span>
+          </button>
+          <button onclick="showToast('Message sent to seller!','success')" class="w-full mt-2 py-3 border border-emerald-200 text-emerald-700 font-semibold rounded-2xl text-sm hover:bg-emerald-50 transition-colors">
+            Contact Seller
+          </button>
+
+          <!-- Escrow info -->
+          <div class="mt-4 bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 rounded-2xl p-4">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center flex-shrink-0 glow-green-sm">
+                <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-emerald-800">🔒 Escrow Protected</p>
+                <p class="text-xs text-emerald-700 mt-0.5 leading-relaxed">Payment held securely — only released when you approve the work. Full refund guarantee.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- PAYMENT MODAL -->
+<div id="payment-modal" class="hidden modal-backdrop">
+  <div class="modal-box">
+    <div class="p-6 border-b border-emerald-100 flex items-center justify-between">
+      <div>
+        <h2 class="text-xl font-extrabold text-slate-900">Complete Your Order</h2>
+        <p class="text-xs text-emerald-600 font-medium mt-0.5 flex items-center gap-1">
+          <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          Secured by SkillBridge Escrow
+        </p>
+      </div>
+      <button onclick="closeModal('payment-modal')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-red-50 hover:text-red-500 transition-colors">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="p-6 space-y-5">
+      <!-- Order summary -->
+      <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-4 border border-emerald-100">
+        <p class="text-xs font-bold text-emerald-700 uppercase tracking-wide mb-3">Order Summary</p>
+        <div class="flex items-start gap-3">
+          <img id="modal-gig-img" src="" alt="" class="w-16 h-12 rounded-xl object-cover flex-shrink-0" onerror="this.style.background='#d1fae5';this.removeAttribute('src')">
+          <div class="flex-1 min-w-0">
+            <p id="modal-gig-title" class="text-sm font-semibold text-slate-800 line-clamp-2"></p>
+            <p id="modal-pkg-name" class="text-xs text-emerald-600 font-medium mt-0.5"></p>
+          </div>
+        </div>
+        <div class="mt-4 space-y-2 text-sm">
+          <div class="flex justify-between text-slate-600"><span>Package</span><span id="modal-pkg-label" class="font-medium"></span></div>
+          <div class="flex justify-between text-slate-600"><span>Delivery</span><span id="modal-pkg-delivery"></span></div>
+          <div class="flex justify-between text-slate-600"><span>Service fee (5%)</span><span id="modal-fee"></span></div>
+          <div class="border-t border-emerald-200 pt-2 flex justify-between font-bold text-slate-900 text-base"><span>Total</span><span id="modal-total" class="text-emerald-700"></span></div>
+        </div>
+      </div>
+
+      <!-- Payment method -->
+      <div>
+        <p class="text-sm font-semibold text-slate-800 mb-3">Payment Method</p>
+        <div class="grid grid-cols-3 gap-2">
+          <label class="cursor-pointer">
+            <input type="radio" name="pay-method" value="card" class="sr-only" checked>
+            <div class="border-2 border-emerald-500 bg-emerald-50 rounded-xl p-3 text-center">
+              <svg class="w-6 h-6 mx-auto text-emerald-600 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+              <p class="text-xs font-semibold text-emerald-700">Card</p>
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="pay-method" value="paypal" class="sr-only">
+            <div class="border-2 border-slate-200 hover:border-emerald-300 rounded-xl p-3 text-center transition-colors cursor-pointer" onclick="selectPayMethod(this)">
+              <svg class="w-6 h-6 mx-auto text-slate-500 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+              <p class="text-xs font-semibold text-slate-600">PayPal</p>
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="pay-method" value="crypto" class="sr-only">
+            <div class="border-2 border-slate-200 hover:border-emerald-300 rounded-xl p-3 text-center transition-colors cursor-pointer" onclick="selectPayMethod(this)">
+              <svg class="w-6 h-6 mx-auto text-slate-500 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <p class="text-xs font-semibold text-slate-600">Crypto</p>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Card form -->
+      <div id="card-form" class="space-y-3">
+        <div>
+          <label class="text-xs font-semibold text-slate-600 mb-1 block">Card Number</label>
+          <input type="text" placeholder="4242 4242 4242 4242" maxlength="19"
+                 class="w-full border border-emerald-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 placeholder:text-slate-400 transition-all"
+                 oninput="this.value=this.value.replace(/\D/g,'').substring(0,16).replace(/(.{4})/g,'$1 ').trim()">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-semibold text-slate-600 mb-1 block">Expiry</label>
+            <input type="text" placeholder="MM / YY" maxlength="7" class="w-full border border-emerald-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 placeholder:text-slate-400">
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600 mb-1 block">CVV</label>
+            <input type="text" placeholder="•••" maxlength="4" class="w-full border border-emerald-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 placeholder:text-slate-400">
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600 mb-1 block">Name on Card</label>
+          <input type="text" placeholder="John Doe" class="w-full border border-emerald-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 placeholder:text-slate-400">
+        </div>
+      </div>
+
+      <!-- Escrow reminder -->
+      <div class="flex items-center gap-3 bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-emerald-800">
+        <svg class="w-5 h-5 text-emerald-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        <span>Your payment is held in <strong>escrow</strong> and only released when you approve the delivery. 100% refund guarantee.</span>
+      </div>
+
+      <button onclick="placeOrder()" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold rounded-2xl text-sm transition-all shadow-lg shadow-emerald-200 btn-3d flex items-center justify-center gap-2">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        Pay Securely – <span id="modal-pay-btn-total"></span>
+      </button>
+      <p class="text-center text-xs text-slate-400">256-bit SSL encryption · PCI DSS compliant</p>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div id="success-modal" class="hidden modal-backdrop">
+  <div class="modal-box p-8 text-center">
+    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-emerald-100 to-teal-100 rounded-full flex items-center justify-center mb-5 glow-green">
+      <svg class="w-10 h-10 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    </div>
+    <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Order Placed! 🎉</h2>
+    <p class="text-slate-500 text-sm mb-6">Payment secured in escrow. The seller has been notified.</p>
+    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 mb-6 text-sm">
+      <div class="flex justify-between mb-2"><span class="text-slate-500">Order ID</span><span class="font-mono font-semibold text-slate-800">#SB-<span id="order-id"></span></span></div>
+      <div class="flex justify-between mb-2"><span class="text-slate-500">Status</span><span class="status-pill status-active">In Progress</span></div>
+      <div class="flex justify-between"><span class="text-slate-500">Expected by</span><span class="font-semibold text-slate-800" id="expected-date"></span></div>
+    </div>
+    <div class="flex gap-3">
+      <button onclick="closeModal('success-modal')" class="flex-1 py-3 border border-emerald-200 text-slate-700 font-semibold rounded-2xl text-sm hover:bg-emerald-50">Stay Here</button>
+      <a href="dashboard.html" class="flex-1 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold rounded-2xl text-sm hover:from-emerald-700 text-center">View Dashboard</a>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script>
+  const PACKAGES = {
+    basic:    { name:'Basic',    price:49,  delivery:'2 days', revisions:'2 revisions', desc:'Core deliverables with fast turnaround. Perfect for small projects.', features:['1 Logo Concept','2 Revisions','PNG & SVG Files','48hr Delivery'] },
+    standard: { name:'Standard', price:129, delivery:'4 days', revisions:'4 revisions', desc:'Most popular. Multiple concepts with brand guidelines.', features:['3 Logo Concepts','4 Revisions','All File Formats','Brand Colors Guide','Stationery Design'] },
+    premium:  { name:'Premium',  price:299, delivery:'7 days', revisions:'Unlimited',   desc:'Full brand identity for businesses demanding the best.', features:['5 Logo Concepts','Unlimited Revisions','All File Formats','Brand Style Guide','Social Media Kit','Priority Support'] },
+  };
+  const REVIEWS = [
+    { name:'Marcus Chen',    avatar:'MC', rating:5, date:'April 2026',    text:'Absolutely incredible work! The logo perfectly captures our brand vision. Elena went above and beyond with extra mockups. Will definitely order again.',   helpful:24 },
+    { name:'Sarah Williams', avatar:'SW', rating:5, date:'March 2026',    text:'Super fast delivery and exceptional quality. Very easy to work with — she understood exactly what I wanted. Highly recommend!',                            helpful:18 },
+    { name:'David Park',     avatar:'DP', rating:4, date:'March 2026',    text:'Really solid work, very professional. I requested a small change and it was done within an hour. Final files were perfectly organized.',                       helpful:12 },
+    { name:'Aisha Patel',    avatar:'AP', rating:5, date:'February 2026', text:"Third time hiring Elena and she never disappoints. The logo looks stunning on our new packaging. 10/10 would recommend to anyone.",                              helpful:31 },
+  ];
+  const FAQS = [
+    { q:'Can I request more revisions?',         a:'Yes! Additional revisions can be purchased as extras. Message me first and we can often work something out.' },
+    { q:'What file formats will I receive?',      a:'PNG (transparent & white bg), SVG (vector), PDF, and AI source files. Exact formats depend on the package.' },
+    { q:'Do you offer rush delivery?',            a:'Yes, 24-hour rush delivery is available as an extra. Contact me before ordering to confirm availability.' },
+    { q:'Will I own full copyright to the logo?', a:'Absolutely. Once payment is released from escrow, you receive full commercial rights to all delivered files.' },
+  ];
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const gigId = parseInt(urlParams.get('id')) || 1;
+  const gig = GIG_DATA.find(g => g.id === gigId) || GIG_DATA[0];
+
+  document.title = gig.title + ' – SkillBridge';
+  document.getElementById('gig-title').textContent = gig.title;
+  document.getElementById('bc-title').textContent = gig.title;
+  document.getElementById('bc-cat').textContent = gig.category;
+  document.getElementById('bc-cat').onclick = () => location.href = 'gigs.html?cat=' + gig.category;
+  document.getElementById('seller-avatar').textContent = gig.avatar;
+  document.getElementById('seller-big-avatar').textContent = gig.avatar;
+  document.getElementById('seller-name').textContent = gig.seller;
+  document.getElementById('seller-name2').textContent = gig.seller;
+  document.getElementById('seller-level2').textContent = gig.level;
+  document.getElementById('seller-level-badge').textContent = gig.level;
+  const stars = '★'.repeat(Math.round(gig.rating)) + '☆'.repeat(5-Math.round(gig.rating));
+  document.getElementById('gig-stars').textContent = stars;
+  document.getElementById('gig-rating').textContent = gig.rating;
+  document.getElementById('gig-reviews').textContent = `(${gig.reviews.toLocaleString()} reviews)`;
+  document.getElementById('delivery-text').textContent = `${gig.delivery}-day delivery`;
+
+  document.getElementById('main-img').src = gig.img;
+  const imgs = [gig.img, `https://picsum.photos/seed/${gig.id}b/400/260`, `https://picsum.photos/seed/${gig.id}c/400/260`, `https://picsum.photos/seed/${gig.id}d/400/260`];
+  document.getElementById('thumb-row').innerHTML = imgs.map((src,i) =>
+    `<img src="${src}" alt="" class="w-20 h-14 object-cover rounded-xl cursor-pointer border-2 ${i===0?'border-emerald-500':'border-transparent'} hover:border-emerald-400 flex-shrink-0 transition-all"
+     onclick="switchImg(this,'${src}')" onerror="this.style.background='#d1fae5';this.removeAttribute('src')">`
+  ).join('');
+
+  function switchImg(thumb, src) {
+    document.getElementById('main-img').src = src;
+    document.querySelectorAll('#thumb-row img').forEach(t => t.classList.replace('border-emerald-500','border-transparent'));
+    thumb.classList.replace('border-transparent','border-emerald-500');
+  }
+
+  document.getElementById('gig-description').textContent = `I will create a professional, modern ${gig.category.toLowerCase()} solution that perfectly matches your brand identity and vision. With ${gig.reviews.toLocaleString()} satisfied clients and a ${gig.rating} star rating, you can trust that you'll receive premium quality work delivered on time.`;
+
+  document.getElementById('gig-tags').innerHTML = gig.tags.map(t =>
+    `<a href="gigs.html?q=${t}" class="text-xs bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-full hover:bg-emerald-100 border border-emerald-200 transition-colors">#${t}</a>`
+  ).join('');
+
+  const includes = ['Commercial License Included','Source Files Provided','High-Resolution Exports','Multiple File Formats','Responsive to Feedback','NDA Available on Request'];
+  document.getElementById('includes-grid').innerHTML = includes.map(inc =>
+    `<div class="flex items-center gap-2.5 text-sm text-slate-700 bg-emerald-50/50 rounded-xl px-3 py-2.5">
+      <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      ${inc}
+    </div>`
+  ).join('');
+
+  let selectedPkg = 'basic';
+  function selectPkg(pkg) {
+    selectedPkg = pkg;
+    const p = PACKAGES[pkg];
+    document.getElementById('pkg-name').textContent = p.name + ' Package';
+    document.getElementById('pkg-price').textContent = '$' + p.price;
+    document.getElementById('pkg-desc').textContent = p.desc;
+    document.getElementById('pkg-delivery').textContent = p.delivery;
+    document.getElementById('pkg-revisions').textContent = p.revisions;
+    document.getElementById('order-price-btn').textContent = '$' + p.price;
+    document.getElementById('pkg-features').innerHTML = p.features.map(f =>
+      `<li class="flex items-center gap-2 text-sm text-slate-700">
+        <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        ${f}
+      </li>`
+    ).join('');
+    document.querySelectorAll('.pkg-tab').forEach(t => t.classList.toggle('active', t.dataset.pkg === pkg));
+    updateModal();
+  }
+  selectPkg('basic');
+
+  function updateModal() {
+    const p = PACKAGES[selectedPkg];
+    const fee = Math.round(p.price * 0.05 * 100)/100;
+    const total = p.price + fee;
+    document.getElementById('modal-gig-img').src = gig.img;
+    document.getElementById('modal-gig-title').textContent = gig.title;
+    document.getElementById('modal-pkg-name').textContent = p.name + ' Package';
+    document.getElementById('modal-pkg-label').textContent = p.name;
+    document.getElementById('modal-pkg-delivery').textContent = p.delivery;
+    document.getElementById('modal-fee').textContent = '$' + fee.toFixed(2);
+    document.getElementById('modal-total').textContent = '$' + total.toFixed(2);
+    document.getElementById('modal-pay-btn-total').textContent = '$' + total.toFixed(2);
+  }
+
+  document.getElementById('review-avg').textContent = gig.rating;
+  document.getElementById('review-stars-big').textContent = stars;
+  document.getElementById('review-count-text').textContent = gig.reviews.toLocaleString() + ' reviews';
+
+  const dist = [75,15,6,3,1];
+  document.getElementById('rating-bars').innerHTML = [5,4,3,2,1].map((star,i) =>
+    `<div class="flex items-center gap-3">
+      <span class="text-xs text-slate-600 w-8 text-right">${star} ★</span>
+      <div class="flex-1 bg-slate-100 rounded-full h-2"><div class="bg-gradient-to-r from-emerald-400 to-teal-500 h-2 rounded-full" style="width:${dist[i]}%"></div></div>
+      <span class="text-xs text-slate-500 w-8">${dist[i]}%</span>
+    </div>`
+  ).join('');
+
+  document.getElementById('reviews-list').innerHTML = REVIEWS.map(r => {
+    const rs = '★'.repeat(r.rating)+'☆'.repeat(5-r.rating);
+    return `<div class="pt-5 first:pt-0">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 text-white font-bold text-sm flex items-center justify-center flex-shrink-0">${r.avatar}</div>
+        <div class="flex-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <p class="font-semibold text-sm text-slate-900">${r.name}</p>
+            <span class="stars text-sm">${rs}</span>
+            <span class="text-xs text-slate-400">${r.date}</span>
+          </div>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">${r.text}</p>
+          <div class="flex items-center gap-3 mt-3">
+            <span class="text-xs text-slate-400">Helpful?</span>
+            <button onclick="this.classList.add('text-emerald-600');this.disabled=true;this.nextElementSibling.textContent=parseInt(this.nextElementSibling.textContent)+1" class="text-xs text-slate-500 hover:text-emerald-600 flex items-center gap-1 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/></svg>
+              Yes
+            </button>
+            <span class="text-xs text-slate-400">(${r.helpful})</span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('faq-list').innerHTML = FAQS.map((faq,i) =>
+    `<div class="border border-emerald-100 rounded-2xl overflow-hidden">
+      <button onclick="toggleFaq(${i})" class="w-full flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-slate-800 hover:bg-emerald-50/50 text-left transition-colors">
+        ${faq.q}
+        <svg id="faq-arrow-${i}" class="w-4 h-4 text-emerald-500 flex-shrink-0 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div id="faq-body-${i}" class="hidden px-4 pb-4 text-sm text-slate-500 leading-relaxed">${faq.a}</div>
+    </div>`
+  ).join('');
+
+  function toggleFaq(i) {
+    const body = document.getElementById('faq-body-'+i);
+    const arrow = document.getElementById('faq-arrow-'+i);
+    body.classList.toggle('hidden');
+    arrow.style.transform = body.classList.contains('hidden') ? '' : 'rotate(180deg)';
+  }
+
+  function selectPayMethod(el) {
+    document.querySelectorAll('[onclick="selectPayMethod(this)"]').forEach(d => {
+      d.className = 'border-2 border-slate-200 hover:border-emerald-300 rounded-xl p-3 text-center transition-colors cursor-pointer';
+    });
+    el.className = 'border-2 border-emerald-500 bg-emerald-50 rounded-xl p-3 text-center transition-colors cursor-pointer';
+  }
+
+  function placeOrder() {
+    closeModal('payment-modal');
+    const orderId = Math.floor(Math.random()*90000)+10000;
+    const days = PACKAGES[selectedPkg].delivery.split(' ')[0];
+    const d = new Date(); d.setDate(d.getDate()+parseInt(days));
+    document.getElementById('order-id').textContent = orderId;
+    document.getElementById('expected-date').textContent = d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    setTimeout(() => openModal('success-modal'), 200);
+  }
+</script>
+</body>
+</html>

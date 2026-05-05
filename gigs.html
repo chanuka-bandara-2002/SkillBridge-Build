@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Browse Gigs – SkillBridge</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<!-- NAV -->
+<header class="sticky top-0 z-50 glass border-b border-emerald-100/80 shadow-sm">
+  <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-4">
+    <a href="index.html" class="flex items-center gap-2 mr-4">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg">
+        <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+      </div>
+      <span class="font-extrabold text-xl tracking-tight text-slate-900">Skill<span class="text-emerald-600">Bridge</span></span>
+    </a>
+    <div class="flex-1 hidden md:flex">
+      <div class="flex w-full max-w-lg rounded-xl border border-emerald-200 overflow-hidden shadow-sm">
+        <input id="search-input" type="text" placeholder="Search services…"
+               class="flex-1 px-4 py-2 text-sm outline-none bg-white placeholder:text-slate-400"
+               onkeydown="if(event.key==='Enter')applyFilters()">
+        <button onclick="applyFilters()" class="px-4 py-2 bg-emerald-600 text-white hover:bg-emerald-700 transition-colors">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0118 0z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="ml-auto flex items-center gap-2">
+      <a href="dashboard.html" class="hidden sm:flex px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 transition-colors">Dashboard</a>
+      <a href="create-gig.html" class="hidden sm:flex px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm">+ Sell</a>
+      <button id="mobile-menu-btn" class="lg:hidden w-9 h-9 rounded-lg flex items-center justify-center hover:bg-emerald-50">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-emerald-100 px-4 py-3 space-y-1">
+    <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-emerald-50">Home</a>
+    <a href="dashboard.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-emerald-50">Dashboard</a>
+    <a href="create-gig.html" class="block px-3 py-2 rounded-lg text-sm font-medium bg-emerald-50 text-emerald-700">+ Sell</a>
+  </div>
+</header>
+
+<!-- Page header bar -->
+<div class="bg-gradient-to-r from-emerald-900 to-teal-800 text-white py-8 px-4 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-7xl">
+    <nav class="flex items-center gap-1.5 text-xs text-emerald-200 mb-2">
+      <a href="index.html" class="hover:text-white">Home</a>
+      <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      <span id="breadcrumb-cat" class="text-white font-medium">All Gigs</span>
+    </nav>
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h1 id="page-heading" class="text-2xl font-extrabold">All Gigs</h1>
+        <p id="result-count" class="text-sm text-emerald-200 mt-0.5">Loading…</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <select id="sort-select" onchange="applyFilters()" class="text-sm border border-emerald-700 rounded-xl px-3 py-2 outline-none bg-emerald-800 text-white cursor-pointer">
+          <option value="popular">Best Match</option>
+          <option value="rating">Highest Rated</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="newest">Newest</option>
+        </select>
+        <div class="flex rounded-xl border border-emerald-700 overflow-hidden">
+          <button id="view-grid" onclick="setView('grid')" class="w-9 h-9 flex items-center justify-center bg-emerald-600 text-white">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          </button>
+          <button id="view-list" onclick="setView('list')" class="w-9 h-9 flex items-center justify-center bg-emerald-800/50 text-emerald-200 hover:bg-emerald-700">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+  <!-- Active filter chips -->
+  <div id="active-filters" class="flex flex-wrap gap-2 mb-5 hidden"></div>
+
+  <div class="flex gap-6">
+    <!-- SIDEBAR -->
+    <aside class="hidden lg:block w-60 flex-shrink-0">
+      <div class="soft-card p-5 space-y-5">
+
+        <div>
+          <h3 class="font-bold text-sm text-slate-900 mb-3 flex items-center gap-2">
+            <svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            Category
+          </h3>
+          <div class="space-y-0.5" id="cat-list">
+            <button onclick="setCat('')"           class="cat-btn active w-full text-left flex justify-between items-center px-3 py-2 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-700" data-cat="">All Categories <span class="text-xs text-slate-400">12</span></button>
+            <button onclick="setCat('Design')"     class="cat-btn w-full text-left flex justify-between items-center px-3 py-2 rounded-xl text-sm font-medium hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 transition-colors" data-cat="Design">Design <span class="text-xs text-slate-400">3</span></button>
+            <button onclick="setCat('Development')" class="cat-btn w-full text-left flex justify-between items-center px-3 py-2 rounded-xl text-sm font-medium hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 transition-colors" data-cat="Development">Development <span class="text-xs text-slate-400">3</span></button>
+            <button onclick="setCat('Writing')"    class="cat-btn w-full text-left flex justify-between items-center px-3 py-2 rounded-xl text-sm font-medium hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 transition-colors" data-cat="Writing">Writing <span class="text-xs text-slate-400">2</span></button>
+            <button onclick="setCat('Video')"      class="cat-btn w-full text-left flex justify-between items-center px-3 py-2 rounded-xl text-sm font-medium hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 transition-colors" data-cat="Video">Video <span class="text-xs text-slate-400">2</span></button>
+            <button onclick="setCat('Marketing')"  class="cat-btn w-full text-left flex justify-between items-center px-3 py-2 rounded-xl text-sm font-medium hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 transition-colors" data-cat="Marketing">Marketing <span class="text-xs text-slate-400">1</span></button>
+            <button onclick="setCat('Photography')" class="cat-btn w-full text-left flex justify-between items-center px-3 py-2 rounded-xl text-sm font-medium hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 transition-colors" data-cat="Photography">Photography <span class="text-xs text-slate-400">1</span></button>
+          </div>
+        </div>
+
+        <hr class="border-emerald-100">
+
+        <div>
+          <h3 class="font-bold text-sm text-slate-900 mb-3">Budget</h3>
+          <div class="space-y-1.5 text-sm text-slate-600">
+            <label class="flex items-center gap-2 cursor-pointer py-0.5"><input type="radio" name="budget" value="" class="accent-emerald-600" checked onchange="applyFilters()"> Any price</label>
+            <label class="flex items-center gap-2 cursor-pointer py-0.5"><input type="radio" name="budget" value="0-25" class="accent-emerald-600" onchange="applyFilters()"> Under $25</label>
+            <label class="flex items-center gap-2 cursor-pointer py-0.5"><input type="radio" name="budget" value="25-100" class="accent-emerald-600" onchange="applyFilters()"> $25 – $100</label>
+            <label class="flex items-center gap-2 cursor-pointer py-0.5"><input type="radio" name="budget" value="100-250" class="accent-emerald-600" onchange="applyFilters()"> $100 – $250</label>
+            <label class="flex items-center gap-2 cursor-pointer py-0.5"><input type="radio" name="budget" value="250+" class="accent-emerald-600" onchange="applyFilters()"> $250+</label>
+          </div>
+        </div>
+
+        <hr class="border-emerald-100">
+
+        <div>
+          <h3 class="font-bold text-sm text-slate-900 mb-3">Delivery Time</h3>
+          <div class="space-y-1.5 text-sm text-slate-600">
+            <label class="flex items-center gap-2 cursor-pointer py-0.5"><input type="radio" name="delivery" value="" class="accent-emerald-600" checked onchange="applyFilters()"> Any time</label>
+            <label class="flex items-center gap-2 cursor-pointer py-0.5"><input type="radio" name="delivery" value="1" class="accent-emerald-600" onchange="applyFilters()"> Express (1 day)</label>
+            <label class="flex items-center gap-2 cursor-pointer py-0.5"><input type="radio" name="delivery" value="3" class="accent-emerald-600" onchange="applyFilters()"> Up to 3 days</label>
+            <label class="flex items-center gap-2 cursor-pointer py-0.5"><input type="radio" name="delivery" value="7" class="accent-emerald-600" onchange="applyFilters()"> Up to 7 days</label>
+          </div>
+        </div>
+
+        <hr class="border-emerald-100">
+
+        <div>
+          <h3 class="font-bold text-sm text-slate-900 mb-3">Seller Level</h3>
+          <div class="space-y-1.5 text-sm text-slate-600">
+            <label class="flex items-center gap-2 cursor-pointer py-0.5"><input type="checkbox" class="accent-emerald-600 level-check" value="Top Rated" onchange="applyFilters()"> Top Rated</label>
+            <label class="flex items-center gap-2 cursor-pointer py-0.5"><input type="checkbox" class="accent-emerald-600 level-check" value="Pro" onchange="applyFilters()"> Pro Seller</label>
+            <label class="flex items-center gap-2 cursor-pointer py-0.5"><input type="checkbox" class="accent-emerald-600 level-check" value="Level 2" onchange="applyFilters()"> Level 2</label>
+            <label class="flex items-center gap-2 cursor-pointer py-0.5"><input type="checkbox" class="accent-emerald-600 level-check" value="Level 1" onchange="applyFilters()"> Level 1</label>
+          </div>
+        </div>
+
+        <button onclick="clearFilters()" class="w-full py-2 text-sm text-slate-500 hover:text-emerald-600 border border-slate-200 hover:border-emerald-300 rounded-xl transition-colors">Clear All Filters</button>
+      </div>
+    </aside>
+
+    <!-- GIG GRID -->
+    <div class="flex-1 min-w-0">
+      <div id="gig-container" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      <div id="no-results" class="hidden text-center py-20">
+        <div class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-emerald-50 flex items-center justify-center">
+          <svg class="w-10 h-10 text-emerald-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <p class="font-semibold text-slate-700 text-lg">No gigs match your filters</p>
+        <p class="text-sm text-slate-500 mt-1">Try adjusting your criteria</p>
+        <button onclick="clearFilters()" class="mt-4 px-5 py-2 bg-emerald-600 text-white rounded-xl text-sm font-medium hover:bg-emerald-700">Clear Filters</button>
+      </div>
+      <div id="pagination" class="mt-8 flex items-center justify-center gap-2"></div>
+    </div>
+  </div>
+</main>
+
+<!-- Mobile filter FAB -->
+<div class="lg:hidden fixed bottom-5 right-5 z-40">
+  <button onclick="document.getElementById('mob-drawer').classList.toggle('hidden')" class="flex items-center gap-2 px-4 py-3 bg-emerald-600 text-white rounded-2xl shadow-2xl text-sm font-semibold btn-3d">
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 010 2H4a1 1 0 01-1-1zm3 5a1 1 0 011-1h10a1 1 0 010 2H7a1 1 0 01-1-1zm3 5a1 1 0 011-1h4a1 1 0 010 2h-4a1 1 0 01-1-1z"/></svg>
+    Filters
+  </button>
+</div>
+<div id="mob-drawer" class="hidden fixed inset-0 z-50 flex items-end">
+  <div class="absolute inset-0 bg-black/40" onclick="this.parentElement.classList.add('hidden')"></div>
+  <div class="relative w-full bg-white rounded-t-3xl p-6 max-h-[75vh] overflow-y-auto">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="font-bold text-lg">Filter Gigs</h3>
+      <button onclick="document.getElementById('mob-drawer').classList.add('hidden')"><svg class="w-6 h-6 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+    </div>
+    <div class="grid grid-cols-2 gap-2 mb-5">
+      <button onclick="setCat('')" class="py-2 px-3 rounded-xl border text-sm font-medium hover:border-emerald-400 hover:text-emerald-700 hover:bg-emerald-50 border-slate-200 transition-colors">All</button>
+      <button onclick="setCat('Design')" class="py-2 px-3 rounded-xl border text-sm font-medium hover:border-emerald-400 hover:text-emerald-700 hover:bg-emerald-50 border-slate-200 transition-colors">Design</button>
+      <button onclick="setCat('Development')" class="py-2 px-3 rounded-xl border text-sm font-medium hover:border-emerald-400 hover:text-emerald-700 hover:bg-emerald-50 border-slate-200 transition-colors">Development</button>
+      <button onclick="setCat('Writing')" class="py-2 px-3 rounded-xl border text-sm font-medium hover:border-emerald-400 hover:text-emerald-700 hover:bg-emerald-50 border-slate-200 transition-colors">Writing</button>
+      <button onclick="setCat('Video')" class="py-2 px-3 rounded-xl border text-sm font-medium hover:border-emerald-400 hover:text-emerald-700 hover:bg-emerald-50 border-slate-200 transition-colors">Video</button>
+      <button onclick="setCat('Marketing')" class="py-2 px-3 rounded-xl border text-sm font-medium hover:border-emerald-400 hover:text-emerald-700 hover:bg-emerald-50 border-slate-200 transition-colors">Marketing</button>
+    </div>
+    <button onclick="document.getElementById('mob-drawer').classList.add('hidden')" class="w-full py-3 bg-emerald-600 text-white rounded-2xl font-semibold text-sm btn-3d">Show Results</button>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script>
+  let currentCat = '', currentView = 'grid', currentPage = 1;
+  const PAGE_SIZE = 9;
+
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('q')) document.getElementById('search-input').value = urlParams.get('q');
+  if (urlParams.get('cat')) currentCat = urlParams.get('cat');
+
+  function getFiltered() {
+    const q = document.getElementById('search-input').value.toLowerCase().trim();
+    const budget = document.querySelector('input[name="budget"]:checked')?.value || '';
+    const deliv  = document.querySelector('input[name="delivery"]:checked')?.value || '';
+    const levels = [...document.querySelectorAll('.level-check:checked')].map(el => el.value);
+    const sort   = document.getElementById('sort-select').value;
+    let gigs = GIG_DATA.filter(g => {
+      if (currentCat && g.category !== currentCat) return false;
+      if (q && !g.title.toLowerCase().includes(q) && !g.category.toLowerCase().includes(q) && !g.tags.some(t => t.includes(q))) return false;
+      if (budget === '0-25'    && g.price > 25)  return false;
+      if (budget === '25-100'  && (g.price < 25  || g.price > 100))  return false;
+      if (budget === '100-250' && (g.price < 100 || g.price > 250)) return false;
+      if (budget === '250+'    && g.price < 250) return false;
+      if (deliv && g.delivery > parseInt(deliv)) return false;
+      if (levels.length && !levels.includes(g.level)) return false;
+      return true;
+    });
+    if (sort === 'rating')     gigs.sort((a,b) => b.rating - a.rating);
+    else if (sort === 'price-asc')  gigs.sort((a,b) => a.price - b.price);
+    else if (sort === 'price-desc') gigs.sort((a,b) => b.price - a.price);
+    else if (sort === 'newest')     gigs.sort((a,b) => b.id - a.id);
+    return gigs;
+  }
+
+  function applyFilters() { currentPage = 1; render(); }
+
+  function setCat(cat) {
+    currentCat = cat;
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      const isActive = btn.dataset.cat === cat;
+      btn.className = isActive
+        ? 'cat-btn active w-full text-left flex justify-between items-center px-3 py-2 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-700'
+        : 'cat-btn w-full text-left flex justify-between items-center px-3 py-2 rounded-xl text-sm font-medium hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 transition-colors';
+    });
+    applyFilters();
+    document.getElementById('mob-drawer').classList.add('hidden');
+  }
+
+  function clearFilters() {
+    currentCat = '';
+    document.getElementById('search-input').value = '';
+    document.querySelectorAll('input[name="budget"]')[0].checked = true;
+    document.querySelectorAll('input[name="delivery"]')[0].checked = true;
+    document.querySelectorAll('.level-check').forEach(c => c.checked = false);
+    document.getElementById('sort-select').value = 'popular';
+    document.querySelectorAll('.cat-btn').forEach((btn, i) => {
+      btn.className = i === 0
+        ? 'cat-btn active w-full text-left flex justify-between items-center px-3 py-2 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-700'
+        : 'cat-btn w-full text-left flex justify-between items-center px-3 py-2 rounded-xl text-sm font-medium hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 transition-colors';
+    });
+    applyFilters();
+  }
+
+  function setView(v) {
+    currentView = v;
+    const c = document.getElementById('gig-container');
+    c.className = v === 'list' ? 'space-y-3' : 'grid sm:grid-cols-2 xl:grid-cols-3 gap-4';
+    document.getElementById('view-grid').className = v === 'grid'
+      ? 'w-9 h-9 flex items-center justify-center bg-emerald-600 text-white'
+      : 'w-9 h-9 flex items-center justify-center bg-emerald-800/50 text-emerald-200 hover:bg-emerald-700';
+    document.getElementById('view-list').className = v === 'list'
+      ? 'w-9 h-9 flex items-center justify-center bg-emerald-600 text-white'
+      : 'w-9 h-9 flex items-center justify-center bg-emerald-800/50 text-emerald-200 hover:bg-emerald-700';
+    render();
+  }
+
+  function buildListCard(g) {
+    const stars = '★'.repeat(Math.round(g.rating)) + '☆'.repeat(5 - Math.round(g.rating));
+    const lc = { 'Top Rated':'bg-amber-100 text-amber-700','Pro':'bg-emerald-100 text-emerald-700','Level 2':'bg-teal-100 text-teal-700','Level 1':'bg-slate-100 text-slate-600' }[g.level] || 'bg-slate-100 text-slate-600';
+    return `<a href="gig-details.html?id=${g.id}" class="soft-card gig-card flex gap-4 p-4 items-start">
+      <img src="${g.img}" alt="" class="w-36 h-24 object-cover rounded-xl flex-shrink-0" onerror="this.style.background='#d1fae5';this.removeAttribute('src')">
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-6 h-6 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white text-xs font-bold flex items-center justify-center">${g.avatar}</span>
+          <span class="text-sm font-medium text-slate-700 truncate">${g.seller}</span>
+          <span class="${lc} text-xs font-semibold px-2 py-0.5 rounded-full">${g.level}</span>
+        </div>
+        <p class="font-semibold text-slate-800 text-sm leading-snug line-clamp-2 mb-2">${g.title}</p>
+        <div class="flex items-center gap-1 mb-2"><span class="stars text-sm">${stars}</span><span class="text-xs font-bold text-amber-600">${g.rating}</span><span class="text-xs text-slate-400">(${g.reviews})</span></div>
+        <div class="flex flex-wrap gap-1">${g.tags.map(t=>`<span class="text-xs bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">#${t}</span>`).join('')}</div>
+      </div>
+      <div class="flex-shrink-0 text-right ml-2">
+        <div class="text-xs text-slate-400 mb-1">${g.delivery}d delivery</div>
+        <p class="font-bold text-emerald-700 text-base">$${g.price}</p>
+        <span class="text-xs text-slate-400">starting</span>
+      </div>
+    </a>`;
+  }
+
+  function render() {
+    const filtered = getFiltered();
+    const page = filtered.slice((currentPage-1)*PAGE_SIZE, currentPage*PAGE_SIZE);
+    const h = currentCat ? currentCat + ' Gigs' : 'All Gigs';
+    document.getElementById('page-heading').textContent = h;
+    document.getElementById('breadcrumb-cat').textContent = h;
+    document.getElementById('result-count').textContent = `${filtered.length} result${filtered.length!==1?'s':''} found`;
+    const container = document.getElementById('gig-container');
+    const noResults = document.getElementById('no-results');
+    if (!page.length) { container.innerHTML=''; noResults.classList.remove('hidden'); }
+    else { noResults.classList.add('hidden'); container.innerHTML=(currentView==='list'?page.map(buildListCard):page.map(buildGigCard)).join(''); init3DTilt(); }
+    renderPagination(filtered.length);
+    renderActiveTags();
+  }
+
+  function renderPagination(total) {
+    const pages = Math.ceil(total/PAGE_SIZE);
+    const p = document.getElementById('pagination');
+    if (pages<=1){p.innerHTML='';return;}
+    let html = `<button onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''} class="w-9 h-9 rounded-xl border border-slate-200 flex items-center justify-center text-sm ${currentPage>1?'hover:bg-emerald-50 hover:border-emerald-300':'opacity-40 cursor-not-allowed'}"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>`;
+    for(let i=1;i<=pages;i++){
+      if(i===currentPage) html+=`<button class="w-9 h-9 rounded-xl bg-emerald-600 text-white text-sm font-bold">${i}</button>`;
+      else if(i===1||i===pages||Math.abs(i-currentPage)<=1) html+=`<button onclick="goPage(${i})" class="w-9 h-9 rounded-xl border border-slate-200 hover:bg-emerald-50 hover:border-emerald-300 text-sm transition-colors">${i}</button>`;
+      else if(Math.abs(i-currentPage)===2) html+=`<span class="w-9 flex items-center justify-center text-slate-400 text-sm">…</span>`;
+    }
+    html+=`<button onclick="goPage(${currentPage+1})" ${currentPage===pages?'disabled':''} class="w-9 h-9 rounded-xl border border-slate-200 flex items-center justify-center text-sm ${currentPage<pages?'hover:bg-emerald-50 hover:border-emerald-300':'opacity-40 cursor-not-allowed'}"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>`;
+    p.innerHTML=html;
+  }
+
+  function goPage(p){currentPage=p;render();window.scrollTo({top:0,behavior:'smooth'});}
+
+  function renderActiveTags() {
+    const tags = [];
+    if (currentCat) tags.push(currentCat);
+    const bv = document.querySelector('input[name="budget"]:checked')?.value;
+    if (bv) tags.push('Budget: ' + bv);
+    const bar = document.getElementById('active-filters');
+    if (!tags.length){bar.classList.add('hidden');return;}
+    bar.classList.remove('hidden');
+    bar.innerHTML = tags.map(t=>`<span class="flex items-center gap-1 bg-emerald-100 text-emerald-700 text-xs font-medium px-3 py-1.5 rounded-full">${t} <button onclick="clearFilters()" class="font-bold ml-0.5 hover:text-emerald-900">×</button></span>`).join('');
+  }
+
+  if (currentCat) {
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.className = btn.dataset.cat === currentCat
+        ? 'cat-btn active w-full text-left flex justify-between items-center px-3 py-2 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-700'
+        : 'cat-btn w-full text-left flex justify-between items-center px-3 py-2 rounded-xl text-sm font-medium hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 transition-colors';
+    });
+  }
+  render();
+</script>
+</body>
+</html>

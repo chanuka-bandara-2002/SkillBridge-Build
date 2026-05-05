@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create a Gig – SkillBridge</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<!-- NAV -->
+<header class="sticky top-0 z-50 glass border-b border-slate-200/80 shadow-sm">
+  <nav class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-4">
+    <a href="index.html" class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-md">
+        <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+      </div>
+      <span class="font-extrabold text-xl tracking-tight text-slate-900">Skill<span class="text-indigo-600">Bridge</span></span>
+    </a>
+    <div class="ml-auto flex items-center gap-3 text-sm font-medium">
+      <a href="dashboard.html" class="px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-100">Dashboard</a>
+      <button onclick="previewGig()" class="px-4 py-2 border border-indigo-300 text-indigo-700 rounded-xl hover:bg-indigo-50">Preview</button>
+      <button onclick="saveGig()" class="px-4 py-2 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 shadow-sm">Save Draft</button>
+    </div>
+  </nav>
+</header>
+
+<main class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-8">
+
+  <!-- Page header -->
+  <div class="mb-8">
+    <h1 class="text-3xl font-extrabold text-slate-900">Create a New Gig</h1>
+    <p class="text-slate-500 mt-1 text-sm">Fill in the details below to list your service on SkillBridge</p>
+  </div>
+
+  <!-- ── STEP INDICATOR ── -->
+  <div class="step-bar mb-10">
+    <div class="step-active flex flex-col items-center gap-2" id="step-indicator-1">
+      <div class="step-circle">1</div>
+      <span class="text-xs font-semibold text-indigo-600 hidden sm:block">Overview</span>
+    </div>
+    <div class="step-line" id="step-line-1"></div>
+    <div class="step-idle flex flex-col items-center gap-2" id="step-indicator-2">
+      <div class="step-circle">2</div>
+      <span class="text-xs font-semibold text-slate-400 hidden sm:block">Pricing</span>
+    </div>
+    <div class="step-line" id="step-line-2"></div>
+    <div class="step-idle flex flex-col items-center gap-2" id="step-indicator-3">
+      <div class="step-circle">3</div>
+      <span class="text-xs font-semibold text-slate-400 hidden sm:block">Description</span>
+    </div>
+    <div class="step-line" id="step-line-3"></div>
+    <div class="step-idle flex flex-col items-center gap-2" id="step-indicator-4">
+      <div class="step-circle">4</div>
+      <span class="text-xs font-semibold text-slate-400 hidden sm:block">Requirements</span>
+    </div>
+    <div class="step-line" id="step-line-4"></div>
+    <div class="step-idle flex flex-col items-center gap-2" id="step-indicator-5">
+      <div class="step-circle">5</div>
+      <span class="text-xs font-semibold text-slate-400 hidden sm:block">Gallery</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════ STEP 1: OVERVIEW ═══════════════ -->
+  <div id="step-1" class="space-y-6">
+    <div class="soft-card p-6 space-y-5">
+      <div>
+        <label class="block text-sm font-semibold text-slate-800 mb-1.5">Gig Title <span class="text-red-500">*</span></label>
+        <input id="gig-title" type="text" maxlength="80"
+               placeholder="I will design a stunning modern logo for your brand"
+               class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 placeholder:text-slate-400 transition-all"
+               oninput="updateTitleCount()">
+        <div class="flex justify-between mt-1.5">
+          <p class="text-xs text-slate-500">Start with "I will" and describe your service clearly</p>
+          <p id="title-count" class="text-xs text-slate-400">0 / 80</p>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-800 mb-1.5">Category <span class="text-red-500">*</span></label>
+          <select id="gig-category" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 bg-white cursor-pointer appearance-none" onchange="loadSubcategories()">
+            <option value="">Select a category</option>
+            <option value="Design">Graphics & Design</option>
+            <option value="Development">Programming & Tech</option>
+            <option value="Writing">Writing & Translation</option>
+            <option value="Video">Video & Animation</option>
+            <option value="Marketing">Digital Marketing</option>
+            <option value="Music">Music & Audio</option>
+            <option value="Photography">Photography</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-800 mb-1.5">Subcategory</label>
+          <select id="gig-subcategory" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 bg-white cursor-pointer">
+            <option>Select subcategory first</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Search tags -->
+      <div>
+        <label class="block text-sm font-semibold text-slate-800 mb-1.5">Search Tags</label>
+        <p class="text-xs text-slate-500 mb-2">Add up to 5 keywords buyers will use to find your gig</p>
+        <div id="tags-container" class="flex flex-wrap gap-2 mb-2"></div>
+        <div class="flex gap-2">
+          <input id="tag-input" type="text" placeholder="e.g. logo design, branding…"
+                 class="flex-1 border border-slate-200 rounded-2xl px-4 py-2.5 text-sm outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 placeholder:text-slate-400"
+                 onkeydown="if(event.key==='Enter'||event.key===','){event.preventDefault();addTag()}"
+                 maxlength="25">
+          <button onclick="addTag()" class="px-4 py-2.5 bg-indigo-50 text-indigo-700 rounded-2xl text-sm font-semibold hover:bg-indigo-100 border border-indigo-200">Add</button>
+        </div>
+        <p id="tag-count" class="text-xs text-slate-400 mt-1">0 / 5 tags added</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ STEP 2: PRICING ═══════════════ -->
+  <div id="step-2" class="hidden space-y-6">
+    <div class="soft-card p-6">
+      <h2 class="text-lg font-bold text-slate-900 mb-1">Set Your Pricing</h2>
+      <p class="text-sm text-slate-500 mb-6">Define your Basic, Standard, and Premium packages</p>
+
+      <!-- Package comparison table -->
+      <div class="overflow-x-auto -mx-2">
+        <table class="w-full min-w-[580px] text-sm">
+          <thead>
+            <tr>
+              <td class="px-3 py-2 w-40"></td>
+              <th class="px-3 py-2 text-center">
+                <div class="bg-slate-50 rounded-2xl p-3">
+                  <p class="font-bold text-slate-800 text-base">Basic</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Entry-level package</p>
+                </div>
+              </th>
+              <th class="px-3 py-2 text-center">
+                <div class="bg-indigo-50 rounded-2xl p-3 border border-indigo-200">
+                  <p class="font-bold text-indigo-800 text-base">Standard</p>
+                  <p class="text-xs text-indigo-500 mt-0.5">Most popular ★</p>
+                </div>
+              </th>
+              <th class="px-3 py-2 text-center">
+                <div class="bg-violet-50 rounded-2xl p-3">
+                  <p class="font-bold text-violet-800 text-base">Premium</p>
+                  <p class="text-xs text-violet-500 mt-0.5">Full-service package</p>
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-50">
+            <tr>
+              <td class="px-3 py-3 font-medium text-slate-700">Package Name</td>
+              <td class="px-3 py-3"><input type="text" value="Basic" class="pkg-input w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-400 text-center"></td>
+              <td class="px-3 py-3"><input type="text" value="Standard" class="pkg-input w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-400 text-center"></td>
+              <td class="px-3 py-3"><input type="text" value="Premium" class="pkg-input w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-400 text-center"></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-3 font-medium text-slate-700">Price (USD)</td>
+              <td class="px-3 py-3"><div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">$</span><input id="price-basic" type="number" value="49" min="5" max="9999" class="pkg-input w-full border border-slate-200 rounded-xl pl-7 pr-3 py-2 text-sm outline-none focus:border-indigo-400 text-center"></div></td>
+              <td class="px-3 py-3"><div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">$</span><input id="price-standard" type="number" value="129" min="5" max="9999" class="pkg-input w-full border border-slate-200 rounded-xl pl-7 pr-3 py-2 text-sm outline-none focus:border-indigo-400 text-center"></div></td>
+              <td class="px-3 py-3"><div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">$</span><input id="price-premium" type="number" value="299" min="5" max="9999" class="pkg-input w-full border border-slate-200 rounded-xl pl-7 pr-3 py-2 text-sm outline-none focus:border-indigo-400 text-center"></div></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-3 font-medium text-slate-700">Delivery Days</td>
+              <td class="px-3 py-3"><input type="number" value="2" min="1" max="90" class="pkg-input w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-400 text-center"></td>
+              <td class="px-3 py-3"><input type="number" value="4" min="1" max="90" class="pkg-input w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-400 text-center"></td>
+              <td class="px-3 py-3"><input type="number" value="7" min="1" max="90" class="pkg-input w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-400 text-center"></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-3 font-medium text-slate-700">Revisions</td>
+              <td class="px-3 py-3">
+                <select class="pkg-input w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-400 bg-white text-center">
+                  <option>1</option><option selected>2</option><option>3</option><option>5</option><option>Unlimited</option>
+                </select>
+              </td>
+              <td class="px-3 py-3">
+                <select class="pkg-input w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-400 bg-white text-center">
+                  <option>1</option><option>2</option><option>3</option><option selected>5</option><option>Unlimited</option>
+                </select>
+              </td>
+              <td class="px-3 py-3">
+                <select class="pkg-input w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-400 bg-white text-center">
+                  <option>1</option><option>2</option><option>3</option><option>5</option><option selected>Unlimited</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-3 py-3 font-medium text-slate-700">Concepts</td>
+              <td class="px-3 py-3"><input type="number" value="1" min="1" class="pkg-input w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-400 text-center"></td>
+              <td class="px-3 py-3"><input type="number" value="3" min="1" class="pkg-input w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-400 text-center"></td>
+              <td class="px-3 py-3"><input type="number" value="5" min="1" class="pkg-input w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-400 text-center"></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-3 font-medium text-slate-700">Source Files</td>
+              <td class="px-3 py-3 text-center"><input type="checkbox" class="w-4 h-4 accent-indigo-600"></td>
+              <td class="px-3 py-3 text-center"><input type="checkbox" class="w-4 h-4 accent-indigo-600" checked></td>
+              <td class="px-3 py-3 text-center"><input type="checkbox" class="w-4 h-4 accent-indigo-600" checked></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-3 font-medium text-slate-700">Commercial Use</td>
+              <td class="px-3 py-3 text-center"><input type="checkbox" class="w-4 h-4 accent-indigo-600"></td>
+              <td class="px-3 py-3 text-center"><input type="checkbox" class="w-4 h-4 accent-indigo-600" checked></td>
+              <td class="px-3 py-3 text-center"><input type="checkbox" class="w-4 h-4 accent-indigo-600" checked></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pricing preview -->
+      <div class="mt-6 p-4 bg-indigo-50 rounded-2xl border border-indigo-100">
+        <p class="text-xs font-semibold text-indigo-700 mb-2">Platform Fee Breakdown (SkillBridge takes 20%)</p>
+        <div class="grid grid-cols-3 gap-4 text-center text-sm">
+          <div><p class="font-bold text-slate-900" id="earn-basic">$39</p><p class="text-xs text-slate-500">Basic earnings</p></div>
+          <div><p class="font-bold text-slate-900" id="earn-standard">$103</p><p class="text-xs text-slate-500">Standard earnings</p></div>
+          <div><p class="font-bold text-slate-900" id="earn-premium">$239</p><p class="text-xs text-slate-500">Premium earnings</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ STEP 3: DESCRIPTION ═══════════════ -->
+  <div id="step-3" class="hidden space-y-6">
+    <div class="soft-card p-6 space-y-5">
+      <div>
+        <label class="block text-sm font-semibold text-slate-800 mb-1.5">Gig Description <span class="text-red-500">*</span></label>
+        <p class="text-xs text-slate-500 mb-2">Describe your service in detail. Minimum 120 characters.</p>
+        <textarea id="gig-desc" rows="10" maxlength="1200"
+                  placeholder="Describe what you offer, your process, what makes you unique, and why buyers should choose you over others…"
+                  class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 resize-none placeholder:text-slate-400"
+                  oninput="updateDescCount()"></textarea>
+        <div class="flex justify-between mt-1.5">
+          <p id="desc-quality" class="text-xs text-slate-400"></p>
+          <p id="desc-count" class="text-xs text-slate-400">0 / 1200</p>
+        </div>
+      </div>
+
+      <!-- Highlights -->
+      <div>
+        <label class="block text-sm font-semibold text-slate-800 mb-1.5">Key Highlights</label>
+        <p class="text-xs text-slate-500 mb-3">Add bullet points that will stand out to buyers (max 5)</p>
+        <div id="highlights-list" class="space-y-2 mb-3">
+          <div class="flex gap-2">
+            <input type="text" placeholder="e.g. 100% unique, handcrafted designs" class="flex-1 border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-indigo-400">
+            <button onclick="removeHighlight(this)" class="w-9 h-9 text-slate-400 hover:text-red-500 flex items-center justify-center rounded-xl hover:bg-red-50">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </button>
+          </div>
+        </div>
+        <button onclick="addHighlight()" class="flex items-center gap-2 text-sm text-indigo-600 font-medium hover:text-indigo-700">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          Add Highlight
+        </button>
+      </div>
+
+      <!-- FAQ -->
+      <div>
+        <label class="block text-sm font-semibold text-slate-800 mb-1.5">FAQ (optional)</label>
+        <p class="text-xs text-slate-500 mb-3">Pre-answer common buyer questions</p>
+        <div id="faq-form-list" class="space-y-3 mb-3">
+          <div class="border border-slate-200 rounded-2xl p-4 space-y-2">
+            <input type="text" placeholder="Question: e.g. What do you need from me to start?" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-400 placeholder:text-slate-400">
+            <textarea rows="2" placeholder="Answer…" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-400 resize-none placeholder:text-slate-400"></textarea>
+            <button onclick="removeFaq(this)" class="text-xs text-red-500 hover:text-red-700 font-medium">Remove</button>
+          </div>
+        </div>
+        <button onclick="addFaq()" class="flex items-center gap-2 text-sm text-indigo-600 font-medium hover:text-indigo-700">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          Add FAQ Item
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ STEP 4: REQUIREMENTS ═══════════════ -->
+  <div id="step-4" class="hidden space-y-6">
+    <div class="soft-card p-6 space-y-5">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900">Buyer Requirements</h2>
+        <p class="text-sm text-slate-500 mt-1 mb-6">Tell buyers what information you need to start working on their order.</p>
+      </div>
+
+      <div id="requirements-list" class="space-y-4">
+
+        <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 rounded-xl bg-indigo-50 flex items-center justify-center text-xs font-bold text-indigo-600 flex-shrink-0 mt-0.5">1</div>
+            <div class="flex-1 space-y-2">
+              <input type="text" value="Please describe your brand and what the logo should represent" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-indigo-400">
+              <div class="flex items-center gap-4 text-sm">
+                <span class="text-slate-600">Answer type:</span>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="req-type-1" value="free" class="accent-indigo-600" checked> Free text</label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="req-type-1" value="multiple" class="accent-indigo-600"> Multiple choice</label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="req-type-1" value="attachment" class="accent-indigo-600"> Attachment</label>
+              </div>
+              <label class="flex items-center gap-2 text-sm cursor-pointer">
+                <input type="checkbox" class="accent-indigo-600" checked>
+                <span class="text-slate-600">Required question</span>
+              </label>
+            </div>
+            <button onclick="removeRequirement(this)" class="text-slate-300 hover:text-red-500 p-1 flex-shrink-0">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 rounded-xl bg-indigo-50 flex items-center justify-center text-xs font-bold text-indigo-600 flex-shrink-0 mt-0.5">2</div>
+            <div class="flex-1 space-y-2">
+              <input type="text" value="Upload any reference images, inspiration, or existing brand assets" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-indigo-400">
+              <div class="flex items-center gap-4 text-sm">
+                <span class="text-slate-600">Answer type:</span>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="req-type-2" value="free" class="accent-indigo-600"> Free text</label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="req-type-2" value="multiple" class="accent-indigo-600"> Multiple choice</label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="req-type-2" value="attachment" class="accent-indigo-600" checked> Attachment</label>
+              </div>
+              <label class="flex items-center gap-2 text-sm cursor-pointer">
+                <input type="checkbox" class="accent-indigo-600">
+                <span class="text-slate-600">Required question</span>
+              </label>
+            </div>
+            <button onclick="removeRequirement(this)" class="text-slate-300 hover:text-red-500 p-1 flex-shrink-0">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <button onclick="addRequirement()" class="flex items-center gap-2 text-sm text-indigo-600 font-medium hover:text-indigo-700 transition-colors">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        Add Another Question
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ STEP 5: GALLERY ═══════════════ -->
+  <div id="step-5" class="hidden space-y-6">
+    <div class="soft-card p-6 space-y-6">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900">Gig Gallery</h2>
+        <p class="text-sm text-slate-500 mt-1">Upload images and a video to showcase your work. Buyers are 4× more likely to order gigs with a video.</p>
+      </div>
+
+      <!-- Image upload -->
+      <div>
+        <label class="block text-sm font-semibold text-slate-800 mb-3">
+          Images <span class="text-xs font-normal text-slate-500">(up to 3, max 5MB each, JPG or PNG)</span>
+        </label>
+        <div class="grid grid-cols-3 gap-4">
+          <div class="upload-zone flex flex-col items-center justify-center gap-2 p-6 aspect-square cursor-pointer" onclick="document.getElementById('img-upload-1').click()" id="upload-box-1">
+            <svg class="w-8 h-8 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <p class="text-xs text-indigo-500 font-medium text-center">Drop image here<br>or click to upload</p>
+            <input id="img-upload-1" type="file" accept="image/*" class="hidden" onchange="previewUpload(this,'upload-box-1')">
+          </div>
+          <div class="upload-zone flex flex-col items-center justify-center gap-2 p-6 aspect-square cursor-pointer" onclick="document.getElementById('img-upload-2').click()" id="upload-box-2">
+            <svg class="w-8 h-8 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <p class="text-xs text-indigo-500 font-medium text-center">Add image 2</p>
+            <input id="img-upload-2" type="file" accept="image/*" class="hidden" onchange="previewUpload(this,'upload-box-2')">
+          </div>
+          <div class="upload-zone flex flex-col items-center justify-center gap-2 p-6 aspect-square cursor-pointer" onclick="document.getElementById('img-upload-3').click()" id="upload-box-3">
+            <svg class="w-8 h-8 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <p class="text-xs text-indigo-500 font-medium text-center">Add image 3</p>
+            <input id="img-upload-3" type="file" accept="image/*" class="hidden" onchange="previewUpload(this,'upload-box-3')">
+          </div>
+        </div>
+      </div>
+
+      <!-- Video upload -->
+      <div>
+        <label class="block text-sm font-semibold text-slate-800 mb-3">
+          Gig Video <span class="text-xs font-normal text-slate-500">(optional, max 75MB, MP4)</span>
+          <span class="ml-2 bg-amber-100 text-amber-700 text-xs font-bold px-2 py-0.5 rounded-full">Recommended</span>
+        </label>
+        <div class="upload-zone flex flex-col items-center justify-center gap-3 p-10 cursor-pointer" onclick="showToast('Video upload coming soon!','info')">
+          <div class="w-16 h-16 rounded-2xl bg-indigo-50 flex items-center justify-center">
+            <svg class="w-8 h-8 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          </div>
+          <div class="text-center">
+            <p class="text-sm font-semibold text-indigo-700">Upload a gig video</p>
+            <p class="text-xs text-slate-500 mt-1">Show off your work with a 30–120 second intro video</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PDF / Document -->
+      <div>
+        <label class="block text-sm font-semibold text-slate-800 mb-3">
+          Supporting Documents <span class="text-xs font-normal text-slate-500">(optional, PDF/DOC up to 10MB)</span>
+        </label>
+        <div class="upload-zone flex items-center justify-center gap-3 px-6 py-5 cursor-pointer" onclick="showToast('Document upload coming soon!','info')">
+          <svg class="w-6 h-6 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span class="text-sm text-indigo-600 font-medium">Attach portfolio PDF or sample work</span>
+        </div>
+      </div>
+
+      <!-- Publish CTA -->
+      <div class="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-3xl p-6 text-white text-center">
+        <div class="w-16 h-16 mx-auto bg-white/20 rounded-2xl flex items-center justify-center mb-3">
+          <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+        </div>
+        <h3 class="text-xl font-extrabold mb-2">Ready to publish?</h3>
+        <p class="text-indigo-200 text-sm mb-5">Your gig will be reviewed and go live within 24 hours. Our team checks for quality and compliance.</p>
+        <button onclick="publishGig()" class="w-full py-3.5 bg-white text-indigo-700 font-bold rounded-2xl text-sm hover:bg-indigo-50 transition-colors shadow-lg">
+          🚀 Publish My Gig
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── NAVIGATION BUTTONS ── -->
+  <div class="flex items-center justify-between mt-8">
+    <button id="back-btn" onclick="goStep(currentStep - 1)" class="hidden flex items-center gap-2 px-5 py-3 border border-slate-200 text-slate-700 font-semibold rounded-2xl hover:bg-slate-50 text-sm">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      Back
+    </button>
+    <div class="ml-auto flex gap-3">
+      <button onclick="saveGig()" class="px-5 py-3 border border-slate-200 text-slate-600 font-semibold rounded-2xl hover:bg-slate-50 text-sm">Save Draft</button>
+      <button id="next-btn" onclick="goStep(currentStep + 1)" class="flex items-center gap-2 px-6 py-3 bg-indigo-600 text-white font-bold rounded-2xl hover:bg-indigo-700 text-sm shadow-sm">
+        Continue
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+</main>
+
+<!-- Preview Modal -->
+<div id="preview-modal" class="hidden modal-backdrop">
+  <div class="modal-box max-w-lg">
+    <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+      <h2 class="text-lg font-bold">Gig Preview</h2>
+      <button onclick="closeModal('preview-modal')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-slate-200">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="p-5">
+      <div class="bg-slate-100 rounded-2xl h-40 mb-4 flex items-center justify-center text-slate-400 text-sm">
+        <svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+      </div>
+      <p id="preview-title" class="font-bold text-slate-900 mb-2">Your gig title will appear here</p>
+      <div class="flex items-center gap-2 mb-3">
+        <div class="w-7 h-7 rounded-full bg-indigo-500 text-white font-bold text-xs flex items-center justify-center">EC</div>
+        <span class="text-sm text-slate-600">Elena Craft</span>
+        <span class="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-semibold">Top Rated</span>
+      </div>
+      <div class="flex items-center gap-1 mb-3"><span class="stars text-sm">★★★★★</span><span class="text-xs text-slate-500">New</span></div>
+      <div id="preview-tags" class="flex flex-wrap gap-1.5 mb-4"></div>
+      <div class="border-t border-slate-100 pt-3 flex justify-between items-center">
+        <span class="text-xs text-slate-500">Starting at</span>
+        <span id="preview-price" class="text-lg font-extrabold text-slate-900">$49</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script>
+  let currentStep = 1;
+  const totalSteps = 5;
+  const tags = [];
+  let reqCount = 2;
+
+  const SUBCATS = {
+    Design: ['Logo Design','Brand Identity','Illustration','UI/UX','Flyers & Brochures','Social Media Design'],
+    Development: ['Web Development','Mobile Apps','WordPress','Shopify','APIs & Integrations','Game Development'],
+    Writing: ['Blog Posts','Copywriting','Product Descriptions','Proofreading','Translation','Technical Writing'],
+    Video: ['Video Editing','Explainer Videos','Animation','Intro & Outros','Social Media Videos','Subtitles'],
+    Marketing: ['SEO','Social Media','Email Marketing','Google Ads','Influencer Marketing','Content Strategy'],
+    Music: ['Music Production','Voiceover','Sound Effects','Jingles','Podcast Editing','Audio Mixing'],
+    Photography: ['Photo Editing','Product Photography','Portrait Retouching','Photo Restoration'],
+  };
+
+  function loadSubcategories() {
+    const cat = document.getElementById('gig-category').value;
+    const sub = document.getElementById('gig-subcategory');
+    const opts = SUBCATS[cat] || [];
+    sub.innerHTML = opts.length
+      ? opts.map(o => `<option>${o}</option>`).join('')
+      : '<option>Select a category first</option>';
+  }
+
+  function updateTitleCount() {
+    const v = document.getElementById('gig-title').value.length;
+    document.getElementById('title-count').textContent = v + ' / 80';
+  }
+
+  function updateDescCount() {
+    const v = document.getElementById('gig-desc').value.length;
+    document.getElementById('desc-count').textContent = v + ' / 1200';
+    const q = document.getElementById('desc-quality');
+    if (v < 120) { q.textContent = '⚠ Add more detail (min 120 chars)'; q.className='text-xs text-amber-500'; }
+    else if (v < 300) { q.textContent = 'Good'; q.className='text-xs text-emerald-500'; }
+    else if (v < 600) { q.textContent = '✓ Great description'; q.className='text-xs text-emerald-600 font-medium'; }
+    else { q.textContent = '★ Excellent! Detailed descriptions convert better'; q.className='text-xs text-indigo-600 font-medium'; }
+  }
+
+  function addTag() {
+    if (tags.length >= 5) { showToast('Maximum 5 tags allowed','warn'); return; }
+    const input = document.getElementById('tag-input');
+    const val = input.value.trim().toLowerCase().replace(/^,+|,+$/g,'');
+    if (!val || tags.includes(val)) { input.value=''; return; }
+    tags.push(val);
+    input.value = '';
+    renderTags();
+  }
+
+  function removeTag(tag) {
+    tags.splice(tags.indexOf(tag), 1);
+    renderTags();
+  }
+
+  function renderTags() {
+    document.getElementById('tags-container').innerHTML = tags.map(t =>
+      `<span class="flex items-center gap-1.5 bg-indigo-50 text-indigo-700 text-xs font-medium px-3 py-1.5 rounded-full border border-indigo-200">
+        #${t}
+        <button onclick="removeTag('${t}')" class="hover:text-indigo-900 font-bold text-base leading-none">×</button>
+      </span>`
+    ).join('');
+    document.getElementById('tag-count').textContent = tags.length + ' / 5 tags added';
+  }
+
+  function addHighlight() {
+    const list = document.getElementById('highlights-list');
+    if (list.children.length >= 5) { showToast('Maximum 5 highlights','warn'); return; }
+    const div = document.createElement('div');
+    div.className = 'flex gap-2';
+    div.innerHTML = `<input type="text" placeholder="Add a key highlight…" class="flex-1 border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-indigo-400">
+      <button onclick="removeHighlight(this)" class="w-9 h-9 text-slate-400 hover:text-red-500 flex items-center justify-center rounded-xl hover:bg-red-50"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>`;
+    list.appendChild(div);
+  }
+  function removeHighlight(btn) { btn.parentElement.remove(); }
+
+  function addFaq() {
+    const list = document.getElementById('faq-form-list');
+    const div = document.createElement('div');
+    div.className = 'border border-slate-200 rounded-2xl p-4 space-y-2';
+    div.innerHTML = `<input type="text" placeholder="Question…" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-400 placeholder:text-slate-400">
+      <textarea rows="2" placeholder="Answer…" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-400 resize-none placeholder:text-slate-400"></textarea>
+      <button onclick="removeFaq(this)" class="text-xs text-red-500 hover:text-red-700 font-medium">Remove</button>`;
+    list.appendChild(div);
+  }
+  function removeFaq(btn) { btn.parentElement.remove(); }
+
+  function addRequirement() {
+    reqCount++;
+    const list = document.getElementById('requirements-list');
+    const div = document.createElement('div');
+    div.className = 'border border-slate-200 rounded-2xl p-4 space-y-3';
+    div.innerHTML = `<div class="flex items-start gap-3">
+      <div class="w-7 h-7 rounded-xl bg-indigo-50 flex items-center justify-center text-xs font-bold text-indigo-600 flex-shrink-0 mt-0.5">${reqCount}</div>
+      <div class="flex-1 space-y-2">
+        <input type="text" placeholder="Enter your question…" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-indigo-400">
+        <div class="flex items-center gap-4 text-sm">
+          <span class="text-slate-600">Answer type:</span>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="req-type-${reqCount}" value="free" class="accent-indigo-600" checked> Free text</label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="req-type-${reqCount}" value="attachment" class="accent-indigo-600"> Attachment</label>
+        </div>
+        <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" class="accent-indigo-600"><span class="text-slate-600">Required</span></label>
+      </div>
+      <button onclick="removeRequirement(this)" class="text-slate-300 hover:text-red-500 p-1 flex-shrink-0"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+    </div>`;
+    list.appendChild(div);
+  }
+  function removeRequirement(btn) { btn.closest('.border').remove(); }
+
+  function previewUpload(input, boxId) {
+    if (!input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const box = document.getElementById(boxId);
+      box.style.backgroundImage = `url(${e.target.result})`;
+      box.style.backgroundSize = 'cover';
+      box.style.backgroundPosition = 'center';
+      box.innerHTML = `<div class="w-8 h-8 rounded-full bg-black/40 flex items-center justify-center cursor-pointer"><svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></div>`;
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+
+  function updatePricingPreview() {
+    const b = parseInt(document.getElementById('price-basic').value) || 49;
+    const s = parseInt(document.getElementById('price-standard').value) || 129;
+    const p = parseInt(document.getElementById('price-premium').value) || 299;
+    document.getElementById('earn-basic').textContent = '$' + Math.round(b * 0.8);
+    document.getElementById('earn-standard').textContent = '$' + Math.round(s * 0.8);
+    document.getElementById('earn-premium').textContent = '$' + Math.round(p * 0.8);
+  }
+  document.querySelectorAll('#price-basic, #price-standard, #price-premium').forEach(el => el.addEventListener('input', updatePricingPreview));
+
+  function goStep(step) {
+    if (step < 1 || step > totalSteps) return;
+
+    // Basic validation for step 1
+    if (currentStep === 1 && step > 1) {
+      const title = document.getElementById('gig-title').value.trim();
+      if (!title) { showToast('Please enter a gig title','warn'); return; }
+      if (!document.getElementById('gig-category').value) { showToast('Please select a category','warn'); return; }
+    }
+
+    document.getElementById('step-' + currentStep).classList.add('hidden');
+    document.getElementById('step-' + step).classList.remove('hidden');
+
+    // Update step indicators
+    for (let i = 1; i <= totalSteps; i++) {
+      const ind = document.getElementById('step-indicator-' + i);
+      const circle = ind.querySelector('.step-circle');
+      const label = ind.querySelector('span');
+      if (i < step) {
+        ind.className = 'step-done flex flex-col items-center gap-2';
+        circle.innerHTML = '<svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+        if (label) label.className = 'text-xs font-semibold text-emerald-600 hidden sm:block';
+      } else if (i === step) {
+        ind.className = 'step-active flex flex-col items-center gap-2';
+        circle.innerHTML = i.toString();
+        if (label) label.className = 'text-xs font-semibold text-indigo-600 hidden sm:block';
+      } else {
+        ind.className = 'step-idle flex flex-col items-center gap-2';
+        circle.innerHTML = i.toString();
+        if (label) label.className = 'text-xs font-semibold text-slate-400 hidden sm:block';
+      }
+    }
+
+    // Step lines
+    for (let i = 1; i < totalSteps; i++) {
+      const line = document.getElementById('step-line-' + i);
+      if (line) line.className = 'step-line' + (i < step ? ' done' : '');
+    }
+
+    const backBtn = document.getElementById('back-btn');
+    const nextBtn = document.getElementById('next-btn');
+    backBtn.classList.toggle('hidden', step === 1);
+    nextBtn.textContent = step === totalSteps ? 'Finish' : 'Continue';
+    if (step < totalSteps) {
+      nextBtn.innerHTML = 'Continue <svg class="w-4 h-4 inline ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>';
+    }
+
+    currentStep = step;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function saveGig() {
+    showToast('Draft saved successfully ✓', 'success');
+  }
+
+  function previewGig() {
+    const title = document.getElementById('gig-title').value || 'Your gig title will appear here';
+    const price = document.getElementById('price-basic').value || '49';
+    document.getElementById('preview-title').textContent = title;
+    document.getElementById('preview-price').textContent = '$' + price;
+    document.getElementById('preview-tags').innerHTML = tags.map(t =>
+      `<span class="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded-full">#${t}</span>`
+    ).join('') || '<span class="text-xs text-slate-400">No tags yet</span>';
+    openModal('preview-modal');
+  }
+
+  function publishGig() {
+    const title = document.getElementById('gig-title').value.trim();
+    if (!title) {
+      closeModal('preview-modal');
+      goStep(1);
+      showToast('Please complete the required fields first','warn');
+      return;
+    }
+    closeModal('preview-modal');
+    showToast('Gig submitted for review! Goes live in ~24 hours 🎉', 'success');
+    setTimeout(() => window.location.href = 'dashboard.html', 2000);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SkillBridge – Find the Perfect Freelance Service</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 overflow-x-hidden">
+
+<!-- ══════════════════ NAV ══════════════════ -->
+<header class="sticky top-0 z-50 glass border-b border-emerald-100/80 shadow-sm">
+  <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-4">
+    <a href="index.html" class="flex items-center gap-2 mr-4">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg glow-green-sm">
+        <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+      </div>
+      <span class="font-extrabold text-xl tracking-tight text-slate-900">Skill<span class="text-emerald-600">Bridge</span></span>
+    </a>
+
+    <div class="hidden md:flex flex-1 max-w-md">
+      <div class="flex w-full rounded-xl border border-emerald-200 overflow-hidden shadow-sm">
+        <input id="nav-search" type="text" placeholder="Search services…"
+               class="flex-1 px-4 py-2 text-sm outline-none bg-white placeholder:text-slate-400">
+        <button onclick="navSearch()" class="px-4 py-2 bg-emerald-600 text-white hover:bg-emerald-700 transition-colors">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0118 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-600">
+      <a href="gigs.html" class="px-3 py-2 rounded-lg hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Browse</a>
+      <a href="#how-it-works" class="px-3 py-2 rounded-lg hover:bg-emerald-50 hover:text-emerald-700 transition-colors">How it Works</a>
+    </div>
+
+    <div class="ml-auto flex items-center gap-2">
+      <div class="relative">
+        <button id="notif-btn" class="relative w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:bg-emerald-50 transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          <span class="notif-dot"></span>
+        </button>
+        <div id="notif-panel" class="hidden absolute right-0 mt-2 w-80 soft-card overflow-hidden z-50 p-0">
+          <div class="px-4 py-3 border-b border-emerald-100 flex items-center justify-between">
+            <span class="font-semibold text-sm">Notifications</span>
+            <span class="text-xs text-emerald-600 cursor-pointer hover:underline">Mark all read</span>
+          </div>
+          <div class="divide-y divide-slate-50">
+            <div class="px-4 py-3 hover:bg-emerald-50/50 cursor-pointer"><p class="text-sm font-medium">New order received 🎉</p><p class="text-xs text-slate-500 mt-0.5">Logo Design – Basic · 2 min ago</p></div>
+            <div class="px-4 py-3 hover:bg-emerald-50/50 cursor-pointer"><p class="text-sm font-medium">Payment of $49 released</p><p class="text-xs text-slate-500 mt-0.5">Escrow cleared · 1 hr ago</p></div>
+            <div class="px-4 py-3 hover:bg-emerald-50/50 cursor-pointer"><p class="text-sm font-medium">New message from Alex T.</p><p class="text-xs text-slate-500 mt-0.5">Re: Website redesign · 3 hr ago</p></div>
+          </div>
+          <div class="px-4 py-3 border-t border-emerald-100 text-center">
+            <a href="dashboard.html" class="text-xs text-emerald-600 font-medium hover:underline">View all notifications →</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="dashboard.html" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 transition-colors">Dashboard</a>
+      <a href="create-gig.html" class="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition-colors shadow-sm">+ Sell a Service</a>
+
+      <button id="mobile-menu-btn" class="lg:hidden w-9 h-9 rounded-lg flex items-center justify-center text-slate-600 hover:bg-emerald-50">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-emerald-100 px-4 py-3 space-y-1">
+    <div class="flex rounded-xl border border-emerald-200 overflow-hidden mb-3">
+      <input type="text" placeholder="Search services…" class="flex-1 px-3 py-2 text-sm outline-none">
+      <button class="px-3 bg-emerald-600 text-white"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0118 0z"/></svg></button>
+    </div>
+    <a href="gigs.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-emerald-50">Browse Gigs</a>
+    <a href="dashboard.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-emerald-50">Dashboard</a>
+    <a href="create-gig.html" class="block px-3 py-2 rounded-lg text-sm font-medium bg-emerald-50 text-emerald-700">+ Sell a Service</a>
+  </div>
+</header>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section class="hero-gradient py-20 md:py-28 text-white relative overflow-hidden">
+  <!-- Decorative orbs -->
+  <div class="orb w-96 h-96 bg-emerald-400/20 -top-24 -right-24 pulse-glow"></div>
+  <div class="orb w-72 h-72 bg-teal-300/15 bottom-0 -left-16 pulse-glow" style="animation-delay:1.5s"></div>
+  <div class="orb w-48 h-48 bg-green-300/10 top-1/2 left-1/2 pulse-glow" style="animation-delay:0.8s"></div>
+
+  <!-- Spinning ring decoration -->
+  <div class="absolute top-12 right-16 w-32 h-32 rounded-full border border-emerald-400/20 spin-slow hidden lg:block"></div>
+  <div class="absolute bottom-16 right-40 w-16 h-16 rounded-full border border-emerald-300/30 spin-slow hidden lg:block" style="animation-direction:reverse;animation-duration:12s"></div>
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+      <!-- Left: headline + search -->
+      <div>
+        <div class="inline-flex items-center gap-2 badge-green rounded-full px-4 py-1.5 text-sm font-semibold mb-6 float-a">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          12,400+ verified freelancers online
+        </div>
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.08] mb-5">
+          Find the perfect<br>
+          <span class="gradient-text text-glow">freelance service</span>
+        </h1>
+        <p class="text-emerald-100 text-lg max-w-lg leading-relaxed mb-8">
+          Hire top talent for design, development, writing &amp; more — secured by <strong class="text-white">escrow payment protection.</strong>
+        </p>
+
+        <!-- Search bar -->
+        <div class="flex max-w-xl shadow-2xl rounded-2xl overflow-hidden border border-white/10 mb-6">
+          <select id="hero-category" class="px-4 py-4 bg-white/10 backdrop-blur text-white text-sm font-medium border-r border-white/20 outline-none cursor-pointer">
+            <option class="text-slate-800" value="">All Categories</option>
+            <option class="text-slate-800">Design</option>
+            <option class="text-slate-800">Development</option>
+            <option class="text-slate-800">Writing</option>
+            <option class="text-slate-800">Video</option>
+            <option class="text-slate-800">Marketing</option>
+          </select>
+          <input id="hero-search" type="text" placeholder="What service are you looking for?"
+                 class="flex-1 px-5 py-4 bg-white text-slate-800 text-sm outline-none placeholder:text-slate-400"
+                 onkeydown="if(event.key==='Enter')heroSearch()">
+          <button onclick="heroSearch()" class="px-6 py-4 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold text-sm transition-colors flex items-center gap-2 btn-3d">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0118 0z"/></svg>
+            Search
+          </button>
+        </div>
+
+        <!-- Popular tags -->
+        <div class="flex flex-wrap gap-2">
+          <span class="text-sm text-emerald-200">Popular:</span>
+          <a href="gigs.html?q=logo"      class="text-sm px-3 py-1 rounded-full glass-card text-emerald-100 hover:bg-white/20 transition-colors cursor-pointer">Logo Design</a>
+          <a href="gigs.html?q=react"     class="text-sm px-3 py-1 rounded-full glass-card text-emerald-100 hover:bg-white/20 transition-colors cursor-pointer">React Dev</a>
+          <a href="gigs.html?q=seo"       class="text-sm px-3 py-1 rounded-full glass-card text-emerald-100 hover:bg-white/20 transition-colors cursor-pointer">SEO</a>
+          <a href="gigs.html?q=wordpress" class="text-sm px-3 py-1 rounded-full glass-card text-emerald-100 hover:bg-white/20 transition-colors cursor-pointer">WordPress</a>
+          <a href="gigs.html?q=video"     class="text-sm px-3 py-1 rounded-full glass-card text-emerald-100 hover:bg-white/20 transition-colors cursor-pointer">Video Editing</a>
+        </div>
+      </div>
+
+      <!-- Right: 3D floating card -->
+      <div class="hidden lg:flex justify-center items-center relative">
+        <!-- Main 3D card -->
+        <div class="hero-3d-card bg-white rounded-3xl overflow-hidden w-72 relative z-10">
+          <div class="h-40 bg-gradient-to-br from-emerald-400 to-teal-600 relative overflow-hidden">
+            <img src="https://picsum.photos/seed/logo1/400/260" alt="" class="w-full h-full object-cover mix-blend-overlay opacity-60" onerror="this.style.display='none'">
+            <div class="absolute inset-0 flex items-end p-4">
+              <span class="bg-white/20 backdrop-blur text-white text-xs font-semibold px-2.5 py-1 rounded-full border border-white/30">Top Rated Seller</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="font-bold text-slate-800 text-sm leading-snug mb-2">I will design a stunning modern logo for your brand</p>
+            <div class="flex items-center gap-2 mb-3">
+              <div class="w-6 h-6 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white text-xs font-bold">EC</div>
+              <span class="text-xs text-slate-600">Elena Craft</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="stars text-xs">★★★★★ <span class="text-slate-400 font-normal">(812)</span></span>
+              <span class="font-bold text-emerald-700 text-sm">From $49</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating badges around the card -->
+        <div class="hero-badge absolute -top-6 -left-4 flex items-center gap-2 float-b z-20">
+          <div class="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center"><svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+          <div><p class="text-white font-bold text-sm">98,000+</p><p class="text-emerald-200 text-xs">Gigs Delivered</p></div>
+        </div>
+
+        <div class="hero-badge absolute -bottom-4 -right-2 flex items-center gap-2 float-c z-20">
+          <div class="w-8 h-8 rounded-full bg-amber-400 flex items-center justify-center"><svg class="w-4 h-4 text-white fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></div>
+          <div><p class="text-white font-bold text-sm">4.9 ★ Rating</p><p class="text-emerald-200 text-xs">Platform average</p></div>
+        </div>
+
+        <div class="hero-badge absolute top-1/2 -right-16 -translate-y-1/2 flex items-center gap-2 float-a z-20" style="animation-delay:2s">
+          <div class="w-8 h-8 rounded-full bg-teal-500 flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <div><p class="text-white font-bold text-sm">Escrow Safe</p><p class="text-emerald-200 text-xs">100% protected</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ TRUST BAR ══════════════════ -->
+<section class="bg-white border-y border-emerald-100 py-5 shadow-sm">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div>
+        <p class="text-2xl font-extrabold text-slate-900">12,400<span class="text-emerald-600">+</span></p>
+        <p class="text-xs text-slate-500 mt-0.5 font-medium">Active Freelancers</p>
+      </div>
+      <div>
+        <p class="text-2xl font-extrabold text-slate-900">98,000<span class="text-emerald-600">+</span></p>
+        <p class="text-xs text-slate-500 mt-0.5 font-medium">Gigs Delivered</p>
+      </div>
+      <div>
+        <p class="text-2xl font-extrabold text-slate-900">$4.2M<span class="text-emerald-600">+</span></p>
+        <p class="text-xs text-slate-500 mt-0.5 font-medium">Paid to Freelancers</p>
+      </div>
+      <div>
+        <p class="text-2xl font-extrabold text-slate-900">4.9<span class="text-amber-400 ml-1">★</span></p>
+        <p class="text-xs text-slate-500 mt-0.5 font-medium">Average Rating</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CATEGORIES ══════════════════ -->
+<section class="py-16 bg-slate-50">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="inline-block bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1.5 rounded-full mb-3 uppercase tracking-wide">Explore</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">Browse by Category</h2>
+      <p class="text-slate-500 mt-2">Discover talent across every skill domain</p>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+
+      <a href="gigs.html?cat=Design" class="soft-card gig-card p-5 flex flex-col items-center gap-3 hover:border-emerald-300 cursor-pointer text-center">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg">
+          <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        </div>
+        <div><p class="font-bold text-slate-800">Design</p><p class="text-xs text-slate-500 mt-0.5">1,240 gigs</p></div>
+      </a>
+
+      <a href="gigs.html?cat=Development" class="soft-card gig-card p-5 flex flex-col items-center gap-3 hover:border-teal-300 cursor-pointer text-center">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center shadow-lg">
+          <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+        </div>
+        <div><p class="font-bold text-slate-800">Development</p><p class="text-xs text-slate-500 mt-0.5">2,186 gigs</p></div>
+      </a>
+
+      <a href="gigs.html?cat=Writing" class="soft-card gig-card p-5 flex flex-col items-center gap-3 hover:border-green-300 cursor-pointer text-center">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center shadow-lg">
+          <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+        </div>
+        <div><p class="font-bold text-slate-800">Writing</p><p class="text-xs text-slate-500 mt-0.5">876 gigs</p></div>
+      </a>
+
+      <a href="gigs.html?cat=Video" class="soft-card gig-card p-5 flex flex-col items-center gap-3 hover:border-rose-300 cursor-pointer text-center">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-400 to-rose-600 flex items-center justify-center shadow-lg">
+          <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        </div>
+        <div><p class="font-bold text-slate-800">Video</p><p class="text-xs text-slate-500 mt-0.5">654 gigs</p></div>
+      </a>
+
+      <a href="gigs.html?cat=Marketing" class="soft-card gig-card p-5 flex flex-col items-center gap-3 hover:border-sky-300 cursor-pointer text-center">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 to-sky-600 flex items-center justify-center shadow-lg">
+          <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
+        </div>
+        <div><p class="font-bold text-slate-800">Marketing</p><p class="text-xs text-slate-500 mt-0.5">1,092 gigs</p></div>
+      </a>
+
+      <a href="gigs.html?cat=Photography" class="soft-card gig-card p-5 flex flex-col items-center gap-3 hover:border-amber-300 cursor-pointer text-center">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg">
+          <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <div><p class="font-bold text-slate-800">Photography</p><p class="text-xs text-slate-500 mt-0.5">389 gigs</p></div>
+      </a>
+
+      <a href="gigs.html?cat=Music" class="soft-card gig-card p-5 flex flex-col items-center gap-3 hover:border-pink-300 cursor-pointer text-center">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center shadow-lg">
+          <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+        </div>
+        <div><p class="font-bold text-slate-800">Music &amp; Audio</p><p class="text-xs text-slate-500 mt-0.5">271 gigs</p></div>
+      </a>
+
+      <a href="gigs.html" class="soft-card gig-card p-5 flex flex-col items-center gap-3 cursor-pointer text-center bg-gradient-to-br from-slate-50 to-emerald-50/60">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-slate-300 to-slate-400 flex items-center justify-center shadow-lg">
+          <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h8m-8 6h16"/></svg>
+        </div>
+        <div><p class="font-bold text-slate-800">View All</p><p class="text-xs text-slate-500 mt-0.5">6,700+ gigs</p></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ TRENDING GIGS ══════════════════ -->
+<section class="py-16 bg-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <span class="inline-block bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1.5 rounded-full mb-2 uppercase tracking-wide">Trending</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">Popular Services</h2>
+        <p class="text-slate-500 mt-1">Hand-picked by our editorial team</p>
+      </div>
+      <a href="gigs.html" class="hidden sm:flex items-center gap-1 text-emerald-600 font-semibold text-sm hover:text-emerald-700">
+        View all <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div id="trending-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+  </div>
+</section>
+
+<!-- ══════════════════ HOW IT WORKS ══════════════════ -->
+<section id="how-it-works" class="py-20 relative overflow-hidden" style="background:linear-gradient(180deg,#f0fdf4 0%,#ecfdf5 100%)">
+  <!-- bg decorative -->
+  <div class="orb w-64 h-64 bg-emerald-200/40 top-10 -right-12 pulse-glow"></div>
+  <div class="orb w-48 h-48 bg-teal-200/30 bottom-10 -left-8 pulse-glow"></div>
+
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 relative">
+    <div class="text-center mb-14">
+      <span class="inline-block bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1.5 rounded-full mb-3 uppercase tracking-wide">Simple Process</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">How SkillBridge Works</h2>
+      <p class="text-slate-500 mt-2">Get quality work done in 3 simple steps</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8 relative">
+      <div class="hidden md:block absolute top-14 left-[calc(33%-2rem)] w-[calc(34%+4rem)] h-0.5 bg-gradient-to-r from-emerald-300 to-emerald-400 z-0"></div>
+
+      <div class="relative z-10 text-center">
+        <div class="w-28 h-28 rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 mx-auto flex items-center justify-center shadow-2xl shadow-emerald-300/40 mb-5 glow-green float-a">
+          <svg class="w-13 h-13 text-white w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+        <span class="inline-block bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full mb-3">STEP 1</span>
+        <h3 class="text-xl font-bold text-slate-900 mb-2">Discover</h3>
+        <p class="text-sm text-slate-500 leading-relaxed">Browse thousands of gigs or post a job. Filter by budget, delivery time, and seller level.</p>
+      </div>
+
+      <div class="relative z-10 text-center">
+        <div class="w-28 h-28 rounded-3xl bg-gradient-to-br from-teal-500 to-emerald-600 mx-auto flex items-center justify-center shadow-2xl shadow-teal-300/40 mb-5 glow-green float-b">
+          <svg class="w-12 h-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <span class="inline-block bg-teal-100 text-teal-700 text-xs font-bold px-2.5 py-1 rounded-full mb-3">STEP 2</span>
+        <h3 class="text-xl font-bold text-slate-900 mb-2">Hire Safely</h3>
+        <p class="text-sm text-slate-500 leading-relaxed">Pay via secure escrow. Funds are held until you approve the delivered work — zero risk.</p>
+      </div>
+
+      <div class="relative z-10 text-center">
+        <div class="w-28 h-28 rounded-3xl bg-gradient-to-br from-green-500 to-emerald-700 mx-auto flex items-center justify-center shadow-2xl shadow-green-300/40 mb-5 glow-green float-c">
+          <svg class="w-12 h-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <span class="inline-block bg-green-100 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full mb-3">STEP 3</span>
+        <h3 class="text-xl font-bold text-slate-900 mb-2">Approve &amp; Release</h3>
+        <p class="text-sm text-slate-500 leading-relaxed">Review the work, request revisions if needed, then release payment. Leave a review.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ TESTIMONIALS ══════════════════ -->
+<section class="py-16 bg-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="inline-block bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1.5 rounded-full mb-3 uppercase tracking-wide">Reviews</span>
+      <h2 class="text-3xl font-extrabold text-slate-900">What Our Users Say</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="soft-card p-6 border-l-4 border-l-emerald-500">
+        <div class="flex items-center gap-1 mb-4"><span class="stars text-lg">★★★★★</span></div>
+        <p class="text-sm text-slate-600 leading-relaxed italic mb-5">"Hired a designer for our startup rebrand and the results were exceptional. The escrow system made me feel completely secure — I only paid when I was 100% happy."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white font-bold text-sm shadow-md">AK</div>
+          <div><p class="font-semibold text-sm">Alex Kim</p><p class="text-xs text-slate-500">Startup Founder, Seoul</p></div>
+        </div>
+      </div>
+      <div class="soft-card p-6 border-l-4 border-l-teal-500">
+        <div class="flex items-center gap-1 mb-4"><span class="stars text-lg">★★★★★</span></div>
+        <p class="text-sm text-slate-600 leading-relaxed italic mb-5">"As a freelance developer, SkillBridge has been a game changer. The platform is clean, clients are serious, and payouts are instant once orders complete."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-teal-400 to-green-500 flex items-center justify-center text-white font-bold text-sm shadow-md">PR</div>
+          <div><p class="font-semibold text-sm">Priya Rao</p><p class="text-xs text-slate-500">Full-Stack Developer, Bangalore</p></div>
+        </div>
+      </div>
+      <div class="soft-card p-6 border-l-4 border-l-green-500">
+        <div class="flex items-center gap-1 mb-4"><span class="stars text-lg">★★★★☆</span></div>
+        <p class="text-sm text-slate-600 leading-relaxed italic mb-5">"Found a brilliant copywriter within hours. The profile ratings and portfolio samples made it easy to choose the right person. Highly recommend."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center text-white font-bold text-sm shadow-md">JM</div>
+          <div><p class="font-semibold text-sm">James Morrison</p><p class="text-xs text-slate-500">Marketing Director, London</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CTA ══════════════════ -->
+<section class="py-20 relative overflow-hidden" style="background:linear-gradient(135deg,#022c22 0%,#064e3b 45%,#059669 100%)">
+  <div class="orb w-80 h-80 bg-emerald-400/20 -top-20 -left-20 pulse-glow"></div>
+  <div class="orb w-64 h-64 bg-teal-300/15 -bottom-16 -right-16 pulse-glow"></div>
+  <div class="absolute inset-0" style="background-image:linear-gradient(rgba(52,211,153,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(52,211,153,0.04) 1px,transparent 1px);background-size:40px 40px"></div>
+
+  <div class="mx-auto max-w-4xl px-4 text-center relative">
+    <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-4">Ready to hire or start earning?</h2>
+    <p class="text-emerald-200 mt-3 text-lg mb-10">Join thousands of businesses and freelancers on SkillBridge today.</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="gigs.html" class="px-8 py-4 bg-white text-emerald-700 font-bold rounded-2xl hover:bg-emerald-50 transition-colors shadow-xl btn-3d text-sm">Hire a Freelancer</a>
+      <a href="create-gig.html" class="px-8 py-4 bg-emerald-500 text-white font-bold rounded-2xl hover:bg-emerald-400 border border-emerald-400 transition-colors btn-3d text-sm">Start Selling</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer class="bg-slate-900 text-slate-300 py-12">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-10">
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          </div>
+          <span class="font-extrabold text-xl text-white">Skill<span class="text-emerald-400">Bridge</span></span>
+        </div>
+        <p class="text-sm text-slate-400 leading-relaxed max-w-xs">The modern freelance marketplace with escrow-backed payments, verified profiles, and instant delivery.</p>
+        <div class="flex gap-3 mt-4">
+          <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center hover:bg-emerald-700 transition-colors cursor-pointer">
+            <svg class="w-4 h-4 text-slate-400" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557a9.83 9.83 0 01-2.828.775 4.932 4.932 0 002.165-2.724 9.864 9.864 0 01-3.127 1.195 4.916 4.916 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.937 4.937 0 004.604 3.417 9.868 9.868 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.054 0 13.999-7.496 13.999-13.986 0-.209 0-.42-.015-.63a9.936 9.936 0 002.46-2.548l-.047-.02z"/></svg>
+          </div>
+          <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center hover:bg-emerald-700 transition-colors cursor-pointer">
+            <svg class="w-4 h-4 text-slate-400" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="font-semibold text-white text-sm mb-3">For Buyers</p>
+        <ul class="space-y-2 text-sm">
+          <li><a href="gigs.html" class="hover:text-emerald-400 transition-colors">Browse Gigs</a></li>
+          <li><a href="#" class="hover:text-emerald-400 transition-colors">Post a Job</a></li>
+          <li><a href="#" class="hover:text-emerald-400 transition-colors">How Escrow Works</a></li>
+          <li><a href="#" class="hover:text-emerald-400 transition-colors">Enterprise</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-semibold text-white text-sm mb-3">For Sellers</p>
+        <ul class="space-y-2 text-sm">
+          <li><a href="create-gig.html" class="hover:text-emerald-400 transition-colors">Create a Gig</a></li>
+          <li><a href="dashboard.html" class="hover:text-emerald-400 transition-colors">Dashboard</a></li>
+          <li><a href="#" class="hover:text-emerald-400 transition-colors">Seller Resources</a></li>
+          <li><a href="#" class="hover:text-emerald-400 transition-colors">Affiliate Program</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-semibold text-white text-sm mb-3">Company</p>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-emerald-400 transition-colors">About Us</a></li>
+          <li><a href="#" class="hover:text-emerald-400 transition-colors">Blog</a></li>
+          <li><a href="#" class="hover:text-emerald-400 transition-colors">Careers</a></li>
+          <li><a href="#" class="hover:text-emerald-400 transition-colors">Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <span>© 2026 SkillBridge. All rights reserved.</span>
+      <div class="flex gap-4">
+        <a href="#" class="hover:text-emerald-400">Privacy Policy</a>
+        <a href="#" class="hover:text-emerald-400">Terms of Service</a>
+        <a href="#" class="hover:text-emerald-400">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+  const grid = document.getElementById('trending-grid');
+  if (grid) grid.innerHTML = GIG_DATA.slice(0,8).map(buildGigCard).join('');
+
+  function heroSearch() {
+    const q = document.getElementById('hero-search').value.trim();
+    const cat = document.getElementById('hero-category').value;
+    const p = new URLSearchParams();
+    if (q) p.set('q', q);
+    if (cat) p.set('cat', cat);
+    window.location.href = 'gigs.html' + (p.toString() ? '?' + p : '');
+  }
+  function navSearch() {
+    const q = document.getElementById('nav-search').value.trim();
+    window.location.href = 'gigs.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+  }
+</script>
+</body>
+</html>
